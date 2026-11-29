@@ -98,6 +98,8 @@
          */
         public static function getOtpUri(Account $account) : string
         {
+            // Step 1 - Get URI Parameters
+            
             $service = $account->getService();
             $name    = $account->getName();
             $secret  = $account->getSecret()->getValue();
@@ -111,6 +113,12 @@
             {
                 $name = "N/A";
             }
+            
+            // Step 2 - Generate URI
+            
+            $service = rawurlencode($service);
+            $name    = rawurlencode($name);
+            $secret  = rawurlencode($secret);
             
             return sprintf("otpauth://totp/%s:%s?secret=%s",
                 $service, $name, $secret);
