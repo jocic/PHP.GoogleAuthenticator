@@ -4,6 +4,7 @@
         <testsuite name="essentials">
             <file>tests/0-essentials/autoloader.php</file>
             <file>tests/0-essentials/util.php</file>
+            <file>tests/0-essentials/file.php</file>
         </testsuite>
         <testsuite name="library">
             <file>tests/1-library/account.php</file>
