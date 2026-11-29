@@ -97,17 +97,17 @@
             string|null $name = null,
             string|null $secret = null)
         {
-            if ($service !== NULL)
+            if ($service !== null)
             {
                 $this->setService($service);
             }
             
-            if ($name !== NULL)
+            if ($name !== null)
             {
                 $this->setName($name);
             }
             
-            if ($secret !== NULL)
+            if ($secret !== null)
             {
                 $this->setSecret($secret);
             }
@@ -146,8 +146,6 @@
          */
         public function getName() : string|null
         {
-            // Logic
-            
             return $this->name;
         }
         
@@ -187,7 +185,7 @@
          */
         public function setService(string $service) : self
         {
-            $this->service = $service;
+            $this->service = trim($service);
             
             return $this;
         }
@@ -206,7 +204,7 @@
          */
         public function setName(string $name) : self
         {
-            $this->name = $name;
+            $this->name = trim($name);
             
             return $this;
         }
