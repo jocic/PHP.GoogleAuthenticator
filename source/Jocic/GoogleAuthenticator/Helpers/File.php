@@ -57,35 +57,26 @@
          *   Path of the file that should be saved.
          * @param string $contents
          *   Contents of the file that should be saved.
-         * @return bool
-         *   Value <i>TRUE</i> if the file was saved, and vice versa.
+         * @return int
+         *   Number of bytes that were written.
          */
-        public static function save(string $path, string $contents) : bool
+        public static function save(string $path, string $contents) : int
         {
-            $bytesWritten = 0;
+            $fileHandler = fopen($path, "w");
             
-            try
+            if ($fileHandler !== false)
             {
-                $fileHandler = fopen($path, "w");
+                $bytesWritten = fwrite($fileHandler, $contents);
                 
-                if ($fileHandler !== false)
-                {
-                    $bytesWritten = fwrite($fileHandler, $contents);
-                }
-            }
-            catch (\Exception $e)
-            {
-                throw new \Exception("An unkown IO error occured.");
-            }
-            finally
-            {
-                if ($fileHandler != null)
+                if ($fileHandler !== null)
                 {
                     fclose($fileHandler);
                 }
+                
+                return $bytesWritten;
             }
             
-            return $bytesWritten > 0;
+            return 0;
         }
         
         /**
@@ -102,31 +93,21 @@
          */
         public static function load(string $path) : string|bool
         {
-            $contents  = false;
-            $bytesRead = 0;
+            $fileHandler = fopen($path, "r");
             
-            try
+            if ($fileHandler !== false)
             {
-                $fileHandler = fopen($path, "r");
+                $contents = fread($fileHandler, filesize($path));
                 
-                if ($fileHandler !== false)
-                {
-                    $contents = fread($fileHandler, filesize($path));
-                }
-            }
-            catch (\Exception $e)
-            {
-                throw new \Exception("An unkown IO error occured.");
-            }
-            finally
-            {
-                if ($fileHandler != null)
+                if ($contents !== false)
                 {
                     fclose($fileHandler);
                 }
+                
+                return $contents;
             }
             
-            return $contents;
+            return false;
         }
     }
     
