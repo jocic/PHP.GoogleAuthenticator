@@ -48,7 +48,7 @@
         \*****************/
         
         /**
-         * Tests the default state of a freshly instantiated encoder.
+         * Tests the default state of a freshly instantiated object.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
          * @copyright 2026 All Rights Reserved
@@ -266,7 +266,7 @@
             $encoder = new Encoder();
             
             $validValues = [
-                0, 25, 50
+                0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50
             ];
             
             foreach ($validValues as $validValue)
@@ -283,7 +283,7 @@
             $encoder = new Encoder();
             
             $invalidValues = [
-                -1, 51
+                -10, -5, -1, 51, 55, 60
             ];
             
             foreach ($invalidValues as $invalidValue)
@@ -316,7 +316,13 @@
         {
             // Step 1 - Test Valid Values
             
-            $encoder = new Encoder();
+            $encoder = new class extends Encoder
+            {
+                public function normalize(string $value) : string
+                {
+                    return strtoupper(trim($value));
+                }
+            };
             
             $validValues = [
                 "#ffffff", "#FFFFFF", "#00ff00", "#ABCDEF",
@@ -328,7 +334,7 @@
                 $this->assertSame($encoder,
                     $encoder->setBackgroundColor($validValue));
                 
-                $this->assertSame(trim($validValue),
+                $this->assertSame($encoder->normalize($validValue),
                     $encoder->getBackgroundColor());
             }
             
@@ -337,7 +343,7 @@
                 $this->assertSame($encoder,
                     $encoder->setForegroundColor($validValue));
                 
-                $this->assertSame(trim($validValue),
+                $this->assertSame($encoder->normalize($validValue),
                     $encoder->getForegroundColor());
             }
             
@@ -394,10 +400,16 @@
         {
             // Step 1 - Test Valid Value
             
-            $encoder = new Encoder();
+            $encoder = new class extends Encoder
+            {
+                public function normalize(string $value) : string
+                {
+                    return trim($value);
+                }
+            };
             
             $validValues = [
-                "A", "AB", "ABC", "AA BB", "AA BB CC"
+                "A", "AB", "ABC", "AA BB", "AA BB CC", "A ", " AB", " ABC "
             ];
             
             foreach ($validValues as $validValue)
@@ -405,7 +417,7 @@
                 $this->assertSame($encoder,
                     $encoder->setData($validValue));
                 
-                $this->assertSame($validValue,
+                $this->assertSame($encoder->normalize($validValue),
                     $encoder->getData());
             }
             

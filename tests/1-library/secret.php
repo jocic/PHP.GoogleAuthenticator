@@ -43,6 +43,26 @@
      */
     class TestSecret extends TestCase
     {
+        /*****************\
+        |* DEFAULT STATE *|
+        \*****************/
+        
+        /**
+         * Tests the default state of a freshly instantiated object.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @return void
+         */
+        public function testDefaults() : void
+        {
+            $secret = new Secret();
+                
+            $this->assertSame(true, $secret->getValue() != null);
+        }
+        
         /*********************\
         |* GET & SET METHODS *|
         \*********************/
@@ -60,26 +80,43 @@
         {
             // Step 1 - Test Valid Values
             
+            $secret = new class extends Secret
+            {
+                public function normalize(string $value) : string
+                {
+                    return strtoupper(trim($value));
+                }
+            };
+            
             $validValues = [
                 "RMB4AMUMDHODBYNR",
+                "rmb4amumdhodbynr",
+                " rmb4amumdhodbynr",
+                "rmb4amumdhodbynr ",
+                " rmb4amumdhodbynr ",
                 "4JT4TVALIJOHCRZX",
-                "YPPMQXR6UGWBP3UI",
-                "YHP4XAD5EVOK5VF3",
-                "VNZ6GL7HQA3XELVQ"
+                "4jt4tvalijohcrzx",
+                " 4jt4tvalijohcrzx",
+                "4jt4tvalijohcrzx ",
+                " 4jt4tvalijohcrzx "
             ];
             
             foreach ($validValues as $testValue)
             {
-                $secret = new Secret();
                 
                 $secret->setValue($testValue);
                 
-                $this->assertSame($testValue, $secret->getValue());
+                $this->assertSame($secret->normalize($testValue),
+                    $secret->getValue());
             }
             
             // Step 2 - Test Invalid Value
             
+            $secret = new Secret();
+            
             $invalidValues = [
+                "RMB4AMUMD HODBYNR",
+                "RMB4AMUM",
                 "RMB4AMUMDHODBNR",
                 "4JT4TVALIJOHCTRZX",
                 "YPPMQ#R6UGWBP3UI",
@@ -91,8 +128,6 @@
             {
                 try
                 {
-                    $secret = new Secret();
-                    
                     $secret->setValue($testValue);
                     
                     $this->fail("Exception should've been thrown!");
@@ -123,12 +158,21 @@
             $secret = new Secret();
             
             $testValues = [
-                "RMB4AMUMDHODBYNR" => true,
-                "4JT4TVALIJOHCRZX" => true,
-                "YPPMQXR6UGWBP3UI" => true,
-                "RMB4AMU=DHODBYNR" => false,
-                "4JT4T#ALIJOHCRZX" => false,
-                "YPPMQXR6UmWBP3UI" => false,
+                "RMB4AMUMDHODBYNR"   => true,
+                "rmb4amumdhodbynr"   => true,
+                "4JT4TVALIJOHCRZX"   => true,
+                "4jt4tvalijohcrzx"   => true,
+                "YPPMQXR6UGWBP3UI"   => true,
+                " YPPMQXR6UGWBP3UI"  => true,
+                "YPPMQXR6UGWBP3UI "  => true,
+                " YPPMQXR6UGWBP3UI " => true,
+                "YPPMQXR6UmWBP3UI"   => true,
+                "RMB4AMU=DHODBYNR"   => false,
+                "RMB4AMU=DHODBY"     => false,
+                "RMB4AMU=DHOD"       => false,
+                "RMB4AMU=DH"         => false,
+                "RMB4AMU="           => false,
+                "4JT4T#ALIJOHCRZX"   => false,
             ];
             
             foreach ($testValues as $testValue => $testResult)

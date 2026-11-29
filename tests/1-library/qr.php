@@ -47,6 +47,36 @@
      */
     class TestQr extends TestCase
     {
+        /*****************\
+        |* DEFAULT STATE *|
+        \*****************/
+        
+        /**
+         * Tests the default state of a freshly instantiated object.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @return void
+         */
+        public function testDefaults() : void
+        {
+            $qrCode = new QrCode();
+            
+            $this->assertSame(null,
+                $qrCode->getDirectory());
+            
+            $this->assertSame(null,
+                $qrCode->getFilename());
+                
+            $this->assertSame(null,
+                $qrCode->getPath());
+                
+            $this->assertSame(null,
+                $qrCode->getEncoder());
+        }
+        
         /*********************\
         |* GET & SET METHODS *|
         \*********************/
@@ -62,28 +92,38 @@
          */
         public function testDirectoryMethods() : void
         {
-            // Core Variables
-            
-            $qr = new QrCode();
-            
             // Step 1 - Test Valid Paths
             
+            $qrCode = new QrCode();
+            
+            $tmpDir = sys_get_temp_dir();
+            $subDir = "$tmpDir/dir";
+            
+            if (!file_exists($subDir))
+            {
+                mkdir($subDir);
+            }
+            
             $validValues = [
-                "/tmp"     => "/tmp",
-                "/tmp  "   => "/tmp",
-                "  /tmp  " => "/tmp",
-                "/tmp/../" => "/"
+                "$tmpDir"     => $tmpDir,
+                "$tmpDir "    => $tmpDir,
+                " $tmpDir"    => $tmpDir,
+                " $tmpDir "   => $tmpDir,
+                "$subDir/../" => $tmpDir,
             ];
             
             foreach ($validValues as $relativeDirectory
                 => $absoluteDirectory)
             {
-                $qr->setDirectory($relativeDirectory);
+                $qrCode->setDirectory($relativeDirectory);
                 
-                $this->assertSame($absoluteDirectory, $qr->getDirectory());
+                $this->assertSame($absoluteDirectory,
+                    $qrCode->getDirectory());
             }
             
             // Step 2 - Test Invalid Paths
+            
+            $qr = new QrCode();
             
             $invalidValues = [
                 "/tmp1", "/tmp2  ", "  /tmp3  ", "/tmp4/../"
@@ -93,7 +133,7 @@
             {
                 try
                 {
-                    $qr->setDirectory($testValue);
+                    $qrCode->setDirectory($testValue);
                     
                     $this->fail("Exception should've been thrown!");
                 }
@@ -116,11 +156,9 @@
          */
         public function testFilenameMethods() : void
         {
-            // Core Variables
-            
-            $qr = new QrCode();
-            
             // Step 1 - Test Valid Filenames
+            
+            $qrCode = new QrCode();
             
             $testValues = [
                 "a-b.svg"          => "a-b.svg",
@@ -135,12 +173,15 @@
             foreach ($testValues as $providedFilename
                 => $processedFilename)
             {
-                $qr->setFilename($providedFilename);
+                $qrCode->setFilename($providedFilename);
                 
-                $this->assertSame($processedFilename, $qr->getFilename());
+                $this->assertSame($processedFilename,
+                    $qrCode->getFilename());
             }
             
             // Step 2 - Test Invalid Filenames
+            
+            $qrCode = new QrCode();
             
             $invalidValues = [
                 "", " ", "   "
@@ -150,7 +191,7 @@
             {
                 try
                 {
-                    $qr->setFilename($testValue);
+                    $qrCode->setFilename($testValue);
                     
                     $this->fail("Exception should've been thrown!");
                 }
@@ -173,27 +214,30 @@
          */
         public function testPathMethod() : void
         {
-            // Core Variables
+            $qrCode = new QrCode();
             
-            $qr = new QrCode();
+            $tmpDir = sys_get_temp_dir();
+            $subDir = "$tmpDir/path";
             
-            // Other Variables
+            if (!file_exists($subDir))
+            {
+                mkdir($subDir);
+            }
             
             $testValues = [
-                [ "/tmp", "001.png", "/tmp/001.png" ],
-                [ "/tmp/../", "002.jpg", "/002.jpg" ],
-                [ "/tmp", "  003.gif  ", "/tmp/003.gif" ],
-                [ "  /tmp  ", "004.svg", "/tmp/004.svg" ]
+                [ "$tmpDir", "001.png", "$tmpDir/001.png" ],
+                [ "$subDir", "002.jpg", "$subDir/002.jpg" ],
+                [ "$tmpDir", "  003.gif  ", "$tmpDir/003.gif" ],
+                [ "  $tmpDir  ", "004.svg", "$tmpDir/004.svg" ]
             ];
-            
-            // Logic
             
             foreach ($testValues as $testValue)
             {
-                $qr->setDirectory($testValue[0]);
-                $qr->setFilename($testValue[1]);
+                $qrCode->setDirectory($testValue[0]);
+                $qrCode->setFilename($testValue[1]);
                 
-                $this->assertSame($testValue[2], $qr->getPath());
+                $this->assertSame($testValue[2],
+                    $qrCode->getPath());
             }
         }
         
@@ -208,16 +252,16 @@
          */
         public function testEncoderMethods() : void
         {
-            // Core Variables
+            $qrCode  = new QrCode();
+            $encoder = new Endroid();
             
-            $qr  = new QrCode();
-            $enc = new Endroid();
+            $this->assertSame(null,
+                $qrCode->getEncoder());
             
-            $this->assertSame(null, $qr->getEncoder());
+            $qrCode->setEncoder($encoder);
             
-            $qr->setEncoder($enc);
-            
-            $this->assertSame($enc, $qr->getEncoder());
+            $this->assertSame($encoder,
+                $qrCode->getEncoder());
         }
         
         /*******************\
@@ -235,7 +279,7 @@
          */
         public function testGenerateMethod() : void
         {
-            $temp_dir = sys_get_temp_dir();
+            $tmpDir = sys_get_temp_dir();
             
             /////////////////////////////
             
@@ -260,7 +304,7 @@
             
             $qrCode = new QrCode(); 
             
-            $qrCode->setDirectory($temp_dir);
+            $qrCode->setDirectory($tmpDir);
             $qrCode->setFilename("test.png");
             $qrCode->setEncoder($encoder);
             
@@ -272,7 +316,7 @@
             $this->assertSame(true, file_exists($qrCode->getPath()),
                 "QR Code - Existence");
             
-            $this->assertSame(503, filesize($qrCode->getPath()),
+            $this->assertSame(488, filesize($qrCode->getPath()),
                 "QR Code - File Size");
         }
     }

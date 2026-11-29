@@ -44,6 +44,33 @@
      */
     class TestAccount extends TestCase
     {
+        /*****************\
+        |* DEFAULT STATE *|
+        \*****************/
+        
+        /**
+         * Tests the default state of a freshly instantiated object.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @return void
+         */
+        public function testDefaults() : void
+        {
+            $account = new Account();
+            
+            $this->assertSame(null,
+                $account->getService());
+            
+            $this->assertSame(null,
+                $account->getName());
+            
+            $this->assertSame(null,
+                $account->getSecret());
+        }
+        
         /*********************\
         |* GET & SET METHODS *|
         \*********************/
@@ -59,19 +86,29 @@
          */
         public function testServiceMethods() : void
         {
-            $account = new Account();
+            $account = new class extends Account
+            {
+                public function normalize(string $value) : string
+                {
+                    return trim($value);
+                }
+            };
             
             $testValues = [
                 "Hosting ABC",
                 "FastFood Joint",
-                "That Shop"
+                "That Shop",
+                "Hosting ABC ",
+                " FastFood Joint",
+                " That Shop ",
             ];
             
             foreach ($testValues as $testValue)
             {
                 $account->setService($testValue);
                 
-                $this->assertSame($testValue, $account->getService());
+                $this->assertSame($account->normalize($testValue),
+                    $account->getService());
             }
         }
         
@@ -86,19 +123,29 @@
          */
         public function testNameMethods() : void
         {
-            $account = new Account();
+            $account = new class extends Account
+            {
+                public function normalize(string $value) : string
+                {
+                    return trim($value);
+                }
+            };
             
             $testValues = [
                 "John Doe",
                 "john@doe.com",
-                "Buyer McBuyerson"
+                "Buyer McBuyerson",
+                "John Doe ",
+                " john@doe.com",
+                " Buyer McBuyerson "
             ];
             
             foreach ($testValues as $testValue)
             {
                 $account->setName($testValue);
                 
-                $this->assertSame($testValue, $account->getName());
+                $this->assertSame($account->normalize($testValue),
+                    $account->getName());
             }
         }
         
@@ -115,24 +162,24 @@
         {
             $account = new Account();
             
-            $testSecrets = [
+            $testValues = [
                 new Secret(),
                 "YPPMQXR6UGWBP3UI",
                 new Secret("RMB4AMUMDHODBYNR")
             ];
             
-            foreach ($testSecrets as $testSecret)
+            foreach ($testValues as $testValue)
             {
-                $account->setSecret($testSecret);
+                $account->setSecret($testValue);
                 
-                if ($testSecret instanceof Secret)
+                if ($testValue instanceof Secret)
                 {
-                    $this->assertSame($testSecret->getValue(),
+                    $this->assertSame($testValue->getValue(),
                         $account->getSecret()->getValue());
                 }
                 else
                 {
-                    $this->assertSame($testSecret,
+                    $this->assertSame($testValue,
                         $account->getSecret()->getValue());
                 }
             }
@@ -168,19 +215,19 @@
                 );
                 
                 $this->assertSame($testValue[0],
-                    $account->getService(), "getService");
+                    $account->getService());
                 
                 $this->assertSame($testValue[1],
-                    $account->getName(), "getName");
+                    $account->getName());
                 
                 if ($testValue[2] !== null)
                 {
                     $this->assertSame($testValue[2],
-                        $account->getSecret()->getValue(), "getSecret");
+                        $account->getSecret()->getValue());
                 }
                 else
                 {
-                    $this->assertSame($testValue[2], null, "getSecret");
+                    $this->assertSame($testValue[2], null);
                 }
             }
         }
