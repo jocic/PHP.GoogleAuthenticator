@@ -72,10 +72,6 @@
             {
                 $secret = $entity->getValue();
             }
-            else if (is_string($entity))
-            {
-                $secret = $entity;
-            }
             else
             {
                 throw new \Exception("Secret couldn't be extracted.");
@@ -102,7 +98,7 @@
             
             $service = $account->getService();
             $name    = $account->getName();
-            $secret  = $account->getSecret()->getValue();
+            $secret  = $account->getSecret();
             
             if (empty($service))
             {
@@ -112,6 +108,15 @@
             if (empty($name))
             {
                 $name = "N/A";
+            }
+            
+            if (empty($secret))
+            {
+                $secret = "";
+            }
+            else
+            {
+                $secret = $secret->getValue();
             }
             
             // Step 2 - Generate URI
@@ -135,9 +140,10 @@
          * @param int $code
          *   File format code as defined in the <i>Encoder</i> class.
          * @return string|null
-         *   File format extension, e.g. <i>jpg</i>.
+         *   File format extension, e.g. <i>jpg</i>, or <i>NULL</i> if the
+         *   format is undefined within the domain of this library.
          */
-        public static function getFormatExtension(int $code) : string
+        public static function getFormatExtension(int $code) : string|null
         {
             switch ($code)
             {
@@ -155,7 +161,7 @@
                     return "webp";
             }
             
-            return "";
+            return null;
         }
         
         /*****************\
