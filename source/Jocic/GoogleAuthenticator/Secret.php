@@ -165,6 +165,8 @@
          */
         public function setValue(string $value) : self
         {
+            $value = strtoupper(trim($value));
+            
             if (!$this->isValid($value))
             {
                 throw new \Exception("Invalid secret provided: $value");
@@ -254,7 +256,7 @@
         {
             // Step 1 - Check Length
             
-            $characters = str_split($secret);
+            $characters = str_split(strtoupper(trim($secret)));
             
             if (count($characters) != 16)
             {
