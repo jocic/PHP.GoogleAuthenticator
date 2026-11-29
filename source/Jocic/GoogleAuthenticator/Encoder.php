@@ -475,7 +475,7 @@
          */
         public function setBackgroundColor(string $color) : self
         {
-            $color = trim($color);
+            $color = strtoupper(trim($color));
             
             if (!Util::isColorValid($color))
             {
@@ -501,7 +501,7 @@
          */
         public function setForegroundColor(string $color) : self
         {
-            $color = trim($color);
+            $color = strtoupper(trim($color));
             
             if (!Util::isColorValid($color))
             {
