@@ -55,23 +55,44 @@
          */
         public function testFunction()
         {
-            $testValues = [
-                "\Jocic\GoogleAuthenticator\Account"  => true,
-                "\Jocic\GoogleAuthenticator\Account"  => true,
-                "\Jocic\GoogleAuthenticator\Secret"   => true,
-                "\Jocic\GoogleAuthenticator\Secret"   => true,
-                "\Jocic\GoogleAuthenticator\Account1" => false,
-                "\Jocic\GoogleAuthenticator\Acc1ount" => false,
-                "\Jocic\GoogleAuthenticator\Accountt" => false,
-                "\Jocic\GoogleAuthenticator\Acc ount" => false,
-                "\Jocic\GoogleAuthenticator\ Account" => false,
-                "\Jocic\GoogleAuthenticator\AcOuNt"   => false,
-            ];
+            $testValues = [ [
+                "class"  => "\Jocic\GoogleAuthenticator\Account",
+                "exists" => true
+            ],  [
+                "class"  => "\Jocic\GoogleAuthenticator\Secret",
+                "exists" => true
+            ], [
+                "class"  => "\Jocic\GoogleAuthenticator\Validator",
+                "exists" => true
+            ], [
+                "class"  => "\Jocic\GoogleAuthenticator\Account1",
+                "exists" => false
+            ], [
+                "class"  => "\Jocic\GoogleAuthenticator\Acc1ount",
+                "exists" => false
+            ], [
+                "class"  => "\Jocic\GoogleAuthenticator\Accountt",
+                "exists" => false
+            ], [
+                "class"  => "\Jocic\GoogleAuthenticator\Acc ount",
+                "exists" => false
+            ], [
+                "class"  => "\Jocic\GoogleAuthenticator\ Account",
+                "exists" => false
+            ], [
+                "class"  => "\Jocic\GoogleAuthenticator\Account ",
+                "exists" => false
+            ], [
+                "class"  => "\Jocic\GoogleAuthenticator\AcOuNt",
+                "exists" => false
+            ] ];
             
-            foreach ($testValues as $testValue => $testResult)
+            foreach ($testValues as $testValue)
             {
-                $this->assertSame($testResult,
-                    load_google_authenticator_class($testValue), $testValue);
+                extract($testValue);
+                
+                $this->assertSame($exists,
+                    load_google_authenticator_class($class));
             }
         }
     }
