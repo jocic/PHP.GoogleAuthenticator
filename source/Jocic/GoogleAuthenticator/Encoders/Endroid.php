@@ -185,7 +185,7 @@
          */
         public function setBackgroundColor(string $color) : self
         {
-            $color = strtoupper(trim($color));
+            $color = $this->normalizeColor($color);
             
             if (!Util::isColorValid($color))
             {
@@ -217,7 +217,7 @@
          */
         public function setForegroundColor(string $color) : self
         {
-            $color = strtoupper(trim($color));
+            $color = $this->normalizeColor($color);
             
             if (!Util::isColorValid($color))
             {

@@ -165,7 +165,7 @@
          */
         public function setValue(string $value) : self
         {
-            $value = strtoupper(trim($value));
+            $value = $this->normalizeSecret($value);
             
             if (!$this->isValid($value))
             {
@@ -256,7 +256,7 @@
         {
             // Step 1 - Check Length
             
-            $characters = str_split(strtoupper(trim($secret)));
+            $characters = str_split($this->normalizeSecret($secret));
             
             if (count($characters) != 16)
             {
@@ -281,6 +281,23 @@
         /*****************\
         |* OTHER METHODS *|
         \*****************/
+        
+        /**
+         * Normalizes the <i>secret</i> value.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @param string $value
+         *   User-provided <i>secret</i> value.
+         * @return string
+         *   Normalized <i>secret</i> value.
+         */
+        protected function normalizeSecret($value)
+        {
+            return strtoupper(trim($value));
+        }
         
         /**
          * Generates a random secret using the <i>base</i> method.

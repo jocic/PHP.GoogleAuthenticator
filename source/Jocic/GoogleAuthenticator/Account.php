@@ -185,7 +185,7 @@
          */
         public function setService(string $service) : self
         {
-            $this->service = trim($service);
+            $this->service = $this->normalizeService($service);
             
             return $this;
         }
@@ -204,7 +204,7 @@
          */
         public function setName(string $name) : self
         {
-            $this->name = trim($name);
+            $this->name = $this->normalizeName($name);
             
             return $this;
         }
@@ -231,6 +231,44 @@
             $this->secret = $secret;
             
             return $this;
+        }
+        
+        /*****************\
+        |* OTHER METHODS *|
+        \*****************/
+        
+        /**
+         * Normalizes the <i>service</i> value.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @param string $value
+         *   User-provided <i>service</i> value.
+         * @return string
+         *   Normalized <i>service</i> value.
+         */
+        protected function normalizeService(string $value) : string
+        {
+            return trim($value);
+        }
+        
+        /**
+         * Normalizes the <i>name</i> value.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @param string $value
+         *   User-provided <i>name</i> value.
+         * @return string
+         *   Normalized <i>name</i> value.
+         */
+        protected function normalizeName(string $value) : string
+        {
+            return trim($value);
         }
     }
     

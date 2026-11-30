@@ -90,7 +90,7 @@
             {
                 public function normalize(string $value) : string
                 {
-                    return trim($value);
+                    return $this->normalizeService($value);
                 }
             };
             
@@ -127,7 +127,7 @@
             {
                 public function normalize(string $value) : string
                 {
-                    return trim($value);
+                    return $this->normalizeName($value);
                 }
             };
             

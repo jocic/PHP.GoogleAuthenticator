@@ -416,7 +416,7 @@
             {
                 public function normalize(string $value) : string
                 {
-                    return strtoupper(trim($value));
+                    return $this->normalizeColor($value);
                 }
             };
             

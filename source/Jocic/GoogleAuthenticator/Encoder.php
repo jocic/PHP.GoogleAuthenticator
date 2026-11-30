@@ -475,7 +475,7 @@
          */
         public function setBackgroundColor(string $color) : self
         {
-            $color = strtoupper(trim($color));
+            $color = $this->normalizeColor($color);
             
             if (!Util::isColorValid($color))
             {
@@ -501,7 +501,7 @@
          */
         public function setForegroundColor(string $color) : self
         {
-            $color = strtoupper(trim($color));
+            $color = $this->normalizeColor($color);
             
             if (!Util::isColorValid($color))
             {
@@ -527,7 +527,7 @@
          */
         public function setData(string $data) : self
         {
-            $data = trim($data);
+            $data = $this->normalizeData($data);
             
             if (strlen($data) == 0)
             {
@@ -559,6 +559,44 @@
         public function process() : bool
         {
             return false;
+        }
+        
+        /*****************\
+        |* OTHER METHODS *|
+        \*****************/
+        
+        /**
+         * Normalizes the <i>color</i> value.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @param string $value
+         *   User-provided <i>color</i> value.
+         * @return string
+         *   Normalized <i>color</i> value.
+         */
+        protected function normalizeColor($value)
+        {
+            return strtoupper(trim($value));
+        }
+        
+        /**
+         * Normalizes the <i>data</i> value.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @param string $value
+         *   User-provided <i>data</i> value.
+         * @return string
+         *   Normalized <i>data</i> value.
+         */
+        protected function normalizeData($value)
+        {
+            return trim($value);
         }
     }
     
