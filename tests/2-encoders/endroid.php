@@ -582,7 +582,7 @@
                 "size"       => 600,
                 "ecc"        => Encoder::ECC_MEDIUM,
                 "format"     => Encoder::FORMAT_WEBP,
-                "margin"     => 20,
+                "margin"     => 25,
                 "background" => "#00ffff",
                 "foreground" => "#ff0000",
                 "data"       => "E E E",
@@ -606,7 +606,7 @@
                 
                 $encoding = file_get_contents(join(DIRECTORY_SEPARATOR, [
                     __DIR__, "qr-codes", $encoding ]));
-                
+                    
                 $this->assertEquals($encoding,
                     $encoder->getEncoding());
                 

@@ -538,6 +538,103 @@
                 }
             }
         }
+        
+        /****************\
+        |* CORE METHODS *|
+        \****************/
+        
+        /**
+         * Tests <i>process</i> methods.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @return void
+         */
+        public function testProcess() : void
+        {
+            $encoder = new Go();
+            
+            $testValues = [ [
+                "size"       => 200,
+                "ecc"        => Encoder::ECC_LOW,
+                "format"     => Encoder::FORMAT_PNG,
+                "margin"     => 5,
+                "background" => "#ffffff",
+                "foreground" => "#000000",
+                "data"       => "A A A",
+                "encoding"   => "go-1.png",
+                "embeddable" => "go-1.txt"
+            ], [
+                "size"       => 300,
+                "ecc"        => Encoder::ECC_MEDIUM,
+                "format"     => Encoder::FORMAT_JPG,
+                "margin"     => 10,
+                "background" => "#000000",
+                "foreground" => "#ffffff",
+                "data"       => "B B B",
+                "encoding"   => "go-2.jpg",
+                "embeddable" => "go-2.txt"
+            ], [
+                "size"       => 400,
+                "ecc"        => Encoder::ECC_HIGH,
+                "format"     => Encoder::FORMAT_GIF,
+                "margin"     => 15,
+                "background" => "#ffff00",
+                "foreground" => "#0000ff",
+                "data"       => "C C C",
+                "encoding"   => "go-3.gif",
+                "embeddable" => "go-3.txt"
+            ], [
+                "size"       => 500,
+                "ecc"        => Encoder::ECC_LOW,
+                "format"     => Encoder::FORMAT_SVG,
+                "margin"     => 20,
+                "background" => "#ff00ff",
+                "foreground" => "#00ff00",
+                "data"       => "D D D",
+                "encoding"   => "go-4.svg",
+                "embeddable" => "go-4.txt"
+            ], [
+                "size"       => 600,
+                "ecc"        => Encoder::ECC_MEDIUM,
+                "format"     => Encoder::FORMAT_EPS,
+                "margin"     => 25,
+                "background" => "#00ffff",
+                "foreground" => "#ff0000",
+                "data"       => "E E E",
+                "encoding"   => "go-5.eps",
+                "embeddable" => "go-5.txt"
+            ] ];
+            
+            foreach ($testValues as $testValue)
+            {
+                extract($testValue);
+                
+                $encoder->setSize($size);
+                $encoder->setErrorCorrection($ecc);
+                $encoder->setFormat($format);
+                $encoder->setMargin($margin);
+                $encoder->setBackgroundColor($background);
+                $encoder->setForegroundColor($foreground);
+                $encoder->setData($data);
+                
+                $this->assertTrue($encoder->process());
+                
+                $encoding = file_get_contents(join(DIRECTORY_SEPARATOR, [
+                    __DIR__, "qr-codes", $encoding ]));
+                    
+                $this->assertEquals($encoding,
+                    $encoder->getEncoding());
+                
+                $embeddable = file_get_contents(join(DIRECTORY_SEPARATOR, [
+                    __DIR__, "qr-codes", $embeddable ]));
+                
+                $this->assertEquals(trim($embeddable),
+                    $encoder->getEmbeddable());
+            }
+        }
     }
     
 ?>
