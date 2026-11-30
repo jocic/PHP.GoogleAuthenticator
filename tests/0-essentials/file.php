@@ -60,41 +60,61 @@
         {
             // Step 1 - Test Normal Usage
             
-            $validValues = [
-                "A"       => 1,
-                "A B"     => 3,
-                "A B C"   => 5,
-                "A B C D" => 7
-            ];
+            $validValues = [ [
+                "contents" => "A",
+                "written"  => 1
+            ], [
+                "contents" => "A B",
+                "written"  => 3
+            ], [
+                "contents" => "A B C",
+                "written"  => 5
+            ], [
+                "contents" => "A B C D",
+                "written"  => 7
+            ], [
+                "contents" => "A B C D E",
+                "written"  => 9
+            ] ];
             
-            foreach ($validValues as $testContents => $bytesWritten)
+            foreach ($validValues as $validValue)
             {
-                $testPath = tempnam(sys_get_temp_dir(), "save_");
+                extract($validValue);
                 
-                $this->assertSame($bytesWritten,
-                    File::save($testPath, $testContents), $testPath);
+                $path = tempnam(sys_get_temp_dir(), "save_");
                 
-                $this->assertSame($testContents,
-                    file_get_contents($testPath));
+                $this->assertSame($written,
+                    File::save($path, $contents));
+                
+                $this->assertSame($contents,
+                    file_get_contents($path));
             }
             
             // Step 2 - Test Iregular Usage
             
             $tmpDir = sys_get_temp_dir();
             
-            $invalidValues = [
-                "/a",
-                "/a/b",
-                "/a/b/c",
-                "/a/test.txt",
-                "/a/b/test.txt",
-                "/a/c/test.txt",
-                "$tmpDir"
-            ];
+            $invalidValues = [ [
+                "path" => "/a"
+            ], [
+                "path" => "/a/b"
+            ], [
+                "path" => "/a/b/c"
+            ], [
+                "path" => "/a/test.txt"
+            ], [
+                "path" => "/a/b/test.txt"
+            ], [
+                "path" => "/a/b/c/test.txt"
+            ], [
+                "path" => "$tmpDir"
+            ] ];
             
-            foreach ($invalidValues as $testPath)
+            foreach ($invalidValues as $invalidValue)
             {
-                $this->assertSame(0, @File::save($testPath, "A"));
+                extract($invalidValue);
+                
+                $this->assertSame(0, @File::save($path, "A B C"));
             }
         }
         
@@ -111,41 +131,54 @@
         {
             // Step 1 - Test Normal Usage
             
-            $validValues = [
-                "A",
-                "A B",
-                "A B C",
-                "A B C D"
-            ];
+            $validValues = [ [
+                "contents" => "A"
+            ], [
+                "contents" => "A B"
+            ], [
+                "contents" => "A B C"
+            ], [
+                "contents" => "A B C D"
+            ] ];
             
-            foreach ($validValues as $testContents)
+            foreach ($validValues as $validValue)
             {
-                $testPath = tempnam(sys_get_temp_dir(), "load_");
+                extract($validValue);
+                
+                $path = tempnam(sys_get_temp_dir(), "load_");
                 
                 $this->assertTrue(
-                    File::save($testPath, $testContents) > 0);
+                    File::save($path, $contents) > 0);
                 
-                $this->assertSame($testContents,
-                    File::load($testPath));
+                $this->assertSame($contents,
+                    File::load($path));
             }
             
             // Step 2 - Test Iregular Usage
             
             $tmpDir = sys_get_temp_dir();
             
-            $invalidValues = [
-                "/a",
-                "/a/b",
-                "/a/b/c",
-                "/a/test.txt",
-                "/a/b/test.txt",
-                "/a/c/test.txt",
-                "$tmpDir"
-            ];
+            $invalidValues = [ [
+                "path" => "/a"
+            ], [
+                "path" => "/a/b"
+            ], [
+                "path" => "/a/b/c"
+            ], [
+                "path" => "/a/test.txt"
+            ], [
+                "path" => "/a/b/test.txt"
+            ], [
+                "path" => "/a/b/c/test.txt"
+            ], [
+                "path" => "$tmpDir"
+            ] ];
             
-            foreach ($invalidValues as $testPath)
+            foreach ($invalidValues as $invalidValue)
             {
-                $this->assertFalse(@File::load($testPath));
+                extract($invalidValue);
+                
+                $this->assertFalse(@File::load($path));
             }
         }
     }
