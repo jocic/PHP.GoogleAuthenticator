@@ -49,7 +49,7 @@
         \*****************/
         
         /**
-         * Tests the default state of a freshly instantiated encoder.
+         * Tests the default state of a freshly instantiated object.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
          * @copyright 2026 All Rights Reserved
@@ -61,19 +61,106 @@
         {
             $endroid = new Endroid();
             
-            $this->assertSame(320, $endroid->getSize());
-            $this->assertSame(Encoder::ECC_LOW, $endroid->getErrorCorrection());
-            $this->assertSame(Encoder::FORMAT_PNG, $endroid->getFormat());
-            $this->assertSame(5, $endroid->getMargin());
-            $this->assertSame("#FFFFFF", $endroid->getBackgroundColor());
-            $this->assertSame("#000000", $endroid->getForegroundColor());
-            $this->assertSame(null, $endroid->getData());
-            $this->assertSame(null, $endroid->getEncoding());
+            $this->assertSame(320,
+                $endroid->getSize());
+            
+            $this->assertSame(Encoder::ECC_LOW,
+                $endroid->getErrorCorrection());
+            
+            $this->assertSame(Encoder::FORMAT_PNG,
+                $endroid->getFormat());
+            
+            $this->assertSame(5,
+                $endroid->getMargin());
+            
+            $this->assertSame("#FFFFFF",
+                $endroid->getBackgroundColor());
+            
+            $this->assertSame("#000000",
+                $endroid->getForegroundColor());
+            
+            $this->assertSame(null,
+                $endroid->getData());
+                
+            $this->assertSame(null,
+                $endroid->getEncoding());
         }
         
         /*********************\
         |* GET & SET METHODS *|
         \*********************/
+        
+        /**
+         * Tests <i>setSize</i> & <i>getSize</i> methods.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @return void
+         */
+        public function testSizeMethods() : void
+        {
+            $encoder = new Endroid();
+            
+            $testValues = [ [
+                "value"  => -10,
+                "result" => false
+            ], [
+                "value"  => 5,
+                "result" => false
+            ], [
+                "value"  => 9,
+                "result" => false
+            ], [
+                "value"  => 10,
+                "result" => true
+            ], [
+                "value"  => 320,
+                "result" => true
+            ], [
+                "value"  => 640,
+                "result" => true
+            ], [
+                "value"  => 1000,
+                "result" => true
+            ], [
+                "value"  => 1001,
+                "result" => false
+            ], [
+                "value"  => 1200,
+                "result" => false
+            ] ];
+            
+            foreach ($testValues as $testValue)
+            {
+                extract($testValue);
+                
+                if ($result)
+                {
+                
+                    $this->assertSame($encoder,
+                        $encoder->setSize($value));
+                        
+                    $this->assertSame($value,
+                        $encoder->getSize());
+                }
+                else
+                {
+                    try
+                    {
+                        $encoder->setSize($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertEquals("Invalid size provided.",
+                            $e->getMessage());
+                    }
+                }
+            }
+        }
         
         /**
          * Tests <i>setErrorCorrection</i> & <i>getErrorCorrection</i> methods.
@@ -86,28 +173,55 @@
          */
         public function testErrorCorrectionMethods() : void
         {
-            $endroid = new Endroid();
+            $encoder = new Endroid();
             
-            // Step 1 - Test Valid Values
+            $testValues = [ [
+                "value"  => Encoder::ECC_LOW,
+                "result" => true
+            ], [
+                "value"  => Encoder::ECC_MEDIUM,
+                "result" => true
+            ], [
+                "value"  => Encoder::ECC_HIGH,
+                "result" => true
+            ], [
+                "value"  => -10,
+                "result" => false
+            ], [
+                "value"  => -1,
+                "result" => false
+            ], [
+                "value"  => 100,
+                "result" => false
+            ] ];
             
-            foreach ([ Encoder::ECC_LOW, Encoder::ECC_MEDIUM,
-                Encoder::ECC_HIGH ] as $ecc)
+            foreach ($testValues as $testValue)
             {
-                $this->assertSame($endroid, $endroid->setErrorCorrection($ecc));
-                $this->assertSame($ecc, $endroid->getErrorCorrection());
-            }
-            
-            // Step 2 - Test Invalid Value
-            
-            try
-            {
-                $endroid->setErrorCorrection(3);
+                extract($testValue);
                 
-                $this->fail("Exception should've been thrown!");
-            }
-            catch (\Exception $e)
-            {
-                $this->assertEquals("Unsupported ECC.", $e->getMessage());
+                if ($result)
+                {
+                
+                    $this->assertSame($encoder,
+                        $encoder->setErrorCorrection($value));
+                        
+                    $this->assertSame($value,
+                        $encoder->getErrorCorrection());
+                }
+                else
+                {
+                    try
+                    {
+                        $encoder->setErrorCorrection($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertEquals("Invalid ECC value provided.",
+                            $e->getMessage());
+                    }
+                }
             }
         }
         
@@ -125,37 +239,151 @@
          */
         public function testFormatMethods() : void
         {
-            $endroid = new Endroid();
+            $encoder = new Endroid();
             
-            // Step 1 - Test Valid Values
+            $testValues = [ [
+                "value"  => Encoder::FORMAT_PNG,
+                "result" => true
+            ], [
+                "value"  => Encoder::FORMAT_GIF,
+                "result" => true
+            ], [
+                "value"  => Encoder::FORMAT_SVG,
+                "result" => true
+            ], [
+                "value"  => Encoder::FORMAT_EPS,
+                "result" => true
+            ], [
+                "value"  => Encoder::FORMAT_WEBP,
+                "result" => true
+            ], [
+                "value"  => Encoder::FORMAT_JPG,
+                "result" => false
+            ], [
+                "value"  => -10,
+                "result" => false
+            ], [
+                "value"  => -1,
+                "result" => false
+            ], [
+                "value"  => 100,
+                "result" => false
+            ] ];
             
-            foreach ([ Encoder::FORMAT_PNG, Encoder::FORMAT_GIF,
-                Encoder::FORMAT_SVG, Encoder::FORMAT_EPS,
-                Encoder::FORMAT_WEBP ] as $format)
+            foreach ($testValues as $testValue)
             {
-                $this->assertSame($endroid, $endroid->setFormat($format));
-                $this->assertSame($format, $endroid->getFormat());
-            }
-            
-            // Step 2 - Test Invalid Values
-            
-            foreach ([ Encoder::FORMAT_JPG, 6 ] as $format)
-            {
-                try
+                extract($testValue);
+                
+                if ($result)
                 {
-                    $endroid->setFormat($format);
-                    
-                    $this->fail("Exception should've been thrown!");
+                
+                    $this->assertSame($encoder,
+                        $encoder->setFormat($value));
+                        
+                    $this->assertSame($value,
+                        $encoder->getFormat());
                 }
-                catch (\Exception $e)
+                else
                 {
-                    $this->assertEquals("Unsupported format.", $e->getMessage());
+                    try
+                    {
+                        $encoder->setFormat($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertEquals("Invalid format value provided.",
+                            $e->getMessage());
+                    }
                 }
             }
         }
         
         /**
-         * Tests <i>setBackgroundColor</i> & <i>setForegroundColor</i> methods.
+         * Tests <i>setMargin</i> & <i>getMargin</i> methods.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @return void
+         */
+        public function testMarginMethods() : void
+        {
+            $encoder = new Endroid();
+            
+            $testValues = [ [
+                "value"  => -10,
+                "result" => false
+            ], [
+                "value"  => -5,
+                "result" => false
+            ], [
+                "value"  => -1,
+                "result" => false
+            ], [
+                "value"  => 0,
+                "result" => true
+            ], [
+                "value"  => 10,
+                "result" => true
+            ], [
+                "value"  => 20,
+                "result" => true
+            ], [
+                "value"  => 30,
+                "result" => true
+            ], [
+                "value"  => 40,
+                "result" => true
+            ], [
+                "value"  => 50,
+                "result" => true
+            ], [
+                "value"  => 51,
+                "result" => false
+            ], [
+                "value"  => 55,
+                "result" => false
+            ], [
+                "value"  => 60,
+                "result" => false
+            ] ];
+            
+            foreach ($testValues as $testValue)
+            {
+                extract($testValue);
+                
+                if ($result)
+                {
+                
+                    $this->assertSame($encoder,
+                        $encoder->setMargin($value));
+                        
+                    $this->assertSame($value,
+                        $encoder->getMargin());
+                }
+                else
+                {
+                    try
+                    {
+                        $encoder->setMargin($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertEquals("Invalid margin provided.",
+                            $e->getMessage());
+                    }
+                }
+            }
+        }
+        
+        /**
+         * Tests <i>setBackgroundColor</i>, <i>setForegroundColor</i> and
+         * their corresponding getter methods.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
          * @copyright 2026 All Rights Reserved
@@ -165,38 +393,130 @@
          */
         public function testColorMethods() : void
         {
-            $endroid = new Endroid();
-            
-            // Step 1 - Test Valid Values
-            
-            $this->assertSame($endroid, $endroid->setBackgroundColor("#123456"));
-            $this->assertSame("#123456", $endroid->getBackgroundColor());
-            
-            $this->assertSame($endroid, $endroid->setForegroundColor("#ABCDEF"));
-            $this->assertSame("#ABCDEF", $endroid->getForegroundColor());
-            
-            // Step 2 - Test Invalid Values
-            
-            try
+            $encoder = new class extends Endroid
             {
-                $endroid->setBackgroundColor("nope");
+                public function normalize(string $value) : string
+                {
+                    return strtoupper(trim($value));
+                }
+            };
+            
+            $testValues = [ [
+                "value"  => "#000000",
+                "result" => true
+            ], [
+                "value"  => " #000000",
+                "result" => true
+            ], [
+                "value"  => "#000000 ",
+                "result" => true
+            ], [
+                "value"  => " #000000 ",
+                "result" => true
+            ], [
+                "value"  => "#0000ff",
+                "result" => true
+            ], [
+                "value"  => "#0000FF",
+                "result" => true
+            ], [
+                "value"  => "#00ff00",
+                "result" => true
+            ], [
+                "value"  => "#00FF00",
+                "result" => true
+            ], [
+                "value"  => "#ffffff",
+                "result" => true
+            ], [
+                "value"  => "#FFFFFF",
+                "result" => true
+            ], [
+                "value"  => "#AABBCC",
+                "result" => true
+            ], [
+                "value"  => "#FGFGFG",
+                "result" => false
+            ], [
+                "value"  => "#fgfgfg",
+                "result" => false
+            ], [
+                "value"  => "#fgfgfg",
+                "result" => false
+            ], [
+                "value"  => "FFFFFF",
+                "result" => false
+            ], [
+                "value"  => "fffffff",
+                "result" => false
+            ], [
+                "value"  => " ffffff",
+                "result" => false
+            ], [
+                "value"  => "ffffff ",
+                "result" => false
+            ], [
+                "value"  => " ffffff ",
+                "result" => false
+            ], [
+                "value"  => "red",
+                "result" => false
+            ],  [
+                "value"  => "red-red-red",
+                "result" => false
+            ], [
+                "value"  => "255",
+                "result" => false
+            ],  [
+                "value"  => "255-255-255",
+                "result" => false
+            ] ];
+            
+            foreach ($testValues as $testValue)
+            {
+                extract($testValue);
                 
-                $this->fail("Exception should've been thrown!");
-            }
-            catch (\Exception $e)
-            {
-                $this->assertEquals("Invalid color provided.", $e->getMessage());
-            }
-            
-            try
-            {
-                $endroid->setForegroundColor("nope");
+                if ($result)
+                {
                 
-                $this->fail("Exception should've been thrown!");
-            }
-            catch (\Exception $e)
-            {
-                $this->assertEquals("Invalid color provided.", $e->getMessage());
+                    $this->assertSame($encoder,
+                        $encoder->setBackgroundColor($value));
+                        
+                    $this->assertSame($encoder->normalize($value),
+                        $encoder->getBackgroundColor());
+                        
+                    $this->assertSame($encoder,
+                        $encoder->setForegroundColor($value));
+                        
+                    $this->assertSame($encoder->normalize($value),
+                        $encoder->getForegroundColor());
+                }
+                else
+                {
+                    try
+                    {
+                        $encoder->setBackgroundColor($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertEquals("Invalid color provided.",
+                            $e->getMessage());
+                    }
+                    
+                    try
+                    {
+                        $encoder->setForegroundColor($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertEquals("Invalid color provided.",
+                            $e->getMessage());
+                    }
+                }
             }
         }
     }

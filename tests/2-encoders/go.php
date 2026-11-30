@@ -44,12 +44,31 @@
      */
     class TestGo extends TestCase
     {
+        /*******************\
+        |* CONSTANTS CHECK *|
+        \*******************/
+        
+        /**
+         * Checks values of certain constants.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @return void
+         */
+        public function testConstants() : void
+        {
+            $this->assertTrue(str_starts_with(
+                Go::API_ENDPOINT, "https://"));
+        }
+        
         /*****************\
         |* DEFAULT STATE *|
         \*****************/
         
         /**
-         * Tests the default state of a freshly instantiated encoder.
+         * Tests the default state of a freshly instantiated object.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
          * @copyright 2026 All Rights Reserved
@@ -59,21 +78,108 @@
          */
         public function testDefaults() : void
         {
-            $go = new Go();
+            $endroid = new Go();
             
-            $this->assertSame(320, $go->getSize());
-            $this->assertSame(Encoder::ECC_LOW, $go->getErrorCorrection());
-            $this->assertSame(Encoder::FORMAT_PNG, $go->getFormat());
-            $this->assertSame(5, $go->getMargin());
-            $this->assertSame("#FFFFFF", $go->getBackgroundColor());
-            $this->assertSame("#000000", $go->getForegroundColor());
-            $this->assertSame(null, $go->getData());
-            $this->assertSame(null, $go->getEncoding());
+            $this->assertSame(320,
+                $endroid->getSize());
+            
+            $this->assertSame(Encoder::ECC_LOW,
+                $endroid->getErrorCorrection());
+            
+            $this->assertSame(Encoder::FORMAT_PNG,
+                $endroid->getFormat());
+            
+            $this->assertSame(5,
+                $endroid->getMargin());
+            
+            $this->assertSame("#FFFFFF",
+                $endroid->getBackgroundColor());
+            
+            $this->assertSame("#000000",
+                $endroid->getForegroundColor());
+            
+            $this->assertSame(null,
+                $endroid->getData());
+                
+            $this->assertSame(null,
+                $endroid->getEncoding());
         }
         
         /*********************\
         |* GET & SET METHODS *|
         \*********************/
+        
+        /**
+         * Tests <i>setSize</i> & <i>getSize</i> methods.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @return void
+         */
+        public function testSizeMethods() : void
+        {
+            $encoder = new Go();
+            
+            $testValues = [ [
+                "value"  => -10,
+                "result" => false
+            ], [
+                "value"  => 5,
+                "result" => false
+            ], [
+                "value"  => 9,
+                "result" => false
+            ], [
+                "value"  => 10,
+                "result" => true
+            ], [
+                "value"  => 320,
+                "result" => true
+            ], [
+                "value"  => 640,
+                "result" => true
+            ], [
+                "value"  => 1000,
+                "result" => true
+            ], [
+                "value"  => 1001,
+                "result" => false
+            ], [
+                "value"  => 1200,
+                "result" => false
+            ] ];
+            
+            foreach ($testValues as $testValue)
+            {
+                extract($testValue);
+                
+                if ($result)
+                {
+                
+                    $this->assertSame($encoder,
+                        $encoder->setSize($value));
+                        
+                    $this->assertSame($value,
+                        $encoder->getSize());
+                }
+                else
+                {
+                    try
+                    {
+                        $encoder->setSize($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertEquals("Invalid size provided.",
+                            $e->getMessage());
+                    }
+                }
+            }
+        }
         
         /**
          * Tests <i>setErrorCorrection</i> & <i>getErrorCorrection</i> methods.
@@ -86,36 +192,63 @@
          */
         public function testErrorCorrectionMethods() : void
         {
-            $go = new Go();
+            $encoder = new Go();
             
-            // Step 1 - Test Valid Values
+            $testValues = [ [
+                "value"  => Encoder::ECC_LOW,
+                "result" => true
+            ], [
+                "value"  => Encoder::ECC_MEDIUM,
+                "result" => true
+            ], [
+                "value"  => Encoder::ECC_HIGH,
+                "result" => true
+            ], [
+                "value"  => -10,
+                "result" => false
+            ], [
+                "value"  => -1,
+                "result" => false
+            ], [
+                "value"  => 100,
+                "result" => false
+            ] ];
             
-            foreach ([ Encoder::ECC_LOW, Encoder::ECC_MEDIUM,
-                Encoder::ECC_HIGH ] as $ecc)
+            foreach ($testValues as $testValue)
             {
-                $this->assertSame($go, $go->setErrorCorrection($ecc));
-                $this->assertSame($ecc, $go->getErrorCorrection());
-            }
-            
-            // Step 2 - Test Invalid Value
-            
-            try
-            {
-                $go->setErrorCorrection(3);
+                extract($testValue);
                 
-                $this->fail("Exception should've been thrown!");
-            }
-            catch (\Exception $e)
-            {
-                $this->assertEquals("Unsupported ECC.", $e->getMessage());
+                if ($result)
+                {
+                
+                    $this->assertSame($encoder,
+                        $encoder->setErrorCorrection($value));
+                        
+                    $this->assertSame($value,
+                        $encoder->getErrorCorrection());
+                }
+                else
+                {
+                    try
+                    {
+                        $encoder->setErrorCorrection($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertEquals("Invalid ECC value provided.",
+                            $e->getMessage());
+                    }
+                }
             }
         }
         
         /**
          * Tests <i>setFormat</i> & <i>getFormat</i> methods.
          * 
-         * <strong>Note:</strong> The GO QR API supports every format except
-         * for the <i>WEBP</i> one.
+         * <strong>Note:</strong> The Endroid library supports every format
+         * except for the <i>JPG</i> one.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
          * @copyright 2026 All Rights Reserved
@@ -125,37 +258,151 @@
          */
         public function testFormatMethods() : void
         {
-            $go = new Go();
+            $encoder = new Go();
             
-            // Step 1 - Test Valid Values
+            $testValues = [ [
+                "value"  => Encoder::FORMAT_PNG,
+                "result" => true
+            ], [
+                "value"  => Encoder::FORMAT_JPG,
+                "result" => true
+            ], [
+                "value"  => Encoder::FORMAT_GIF,
+                "result" => true
+            ], [
+                "value"  => Encoder::FORMAT_SVG,
+                "result" => true
+            ], [
+                "value"  => Encoder::FORMAT_EPS,
+                "result" => true
+            ], [
+                "value"  => Encoder::FORMAT_WEBP,
+                "result" => false
+            ], [
+                "value"  => -10,
+                "result" => false
+            ], [
+                "value"  => -1,
+                "result" => false
+            ], [
+                "value"  => 100,
+                "result" => false
+            ] ];
             
-            foreach ([ Encoder::FORMAT_PNG, Encoder::FORMAT_JPG,
-                Encoder::FORMAT_GIF, Encoder::FORMAT_SVG,
-                Encoder::FORMAT_EPS ] as $format)
+            foreach ($testValues as $testValue)
             {
-                $this->assertSame($go, $go->setFormat($format));
-                $this->assertSame($format, $go->getFormat());
-            }
-            
-            // Step 2 - Test Invalid Values
-            
-            foreach ([ Encoder::FORMAT_WEBP, 6 ] as $format)
-            {
-                try
+                extract($testValue);
+                
+                if ($result)
                 {
-                    $go->setFormat($format);
-                    
-                    $this->fail("Exception should've been thrown!");
+                
+                    $this->assertSame($encoder,
+                        $encoder->setFormat($value));
+                        
+                    $this->assertSame($value,
+                        $encoder->getFormat());
                 }
-                catch (\Exception $e)
+                else
                 {
-                    $this->assertEquals("Unsupported format.", $e->getMessage());
+                    try
+                    {
+                        $encoder->setFormat($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertEquals("Invalid format value provided.",
+                            $e->getMessage());
+                    }
                 }
             }
         }
         
         /**
-         * Tests <i>setBackgroundColor</i> & <i>setForegroundColor</i> methods.
+         * Tests <i>setMargin</i> & <i>getMargin</i> methods.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @return void
+         */
+        public function testMarginMethods() : void
+        {
+            $encoder = new Go();
+            
+            $testValues = [ [
+                "value"  => -10,
+                "result" => false
+            ], [
+                "value"  => -5,
+                "result" => false
+            ], [
+                "value"  => -1,
+                "result" => false
+            ], [
+                "value"  => 0,
+                "result" => true
+            ], [
+                "value"  => 10,
+                "result" => true
+            ], [
+                "value"  => 20,
+                "result" => true
+            ], [
+                "value"  => 30,
+                "result" => true
+            ], [
+                "value"  => 40,
+                "result" => true
+            ], [
+                "value"  => 50,
+                "result" => true
+            ], [
+                "value"  => 51,
+                "result" => false
+            ], [
+                "value"  => 55,
+                "result" => false
+            ], [
+                "value"  => 60,
+                "result" => false
+            ] ];
+            
+            foreach ($testValues as $testValue)
+            {
+                extract($testValue);
+                
+                if ($result)
+                {
+                
+                    $this->assertSame($encoder,
+                        $encoder->setMargin($value));
+                        
+                    $this->assertSame($value,
+                        $encoder->getMargin());
+                }
+                else
+                {
+                    try
+                    {
+                        $encoder->setMargin($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertEquals("Invalid margin provided.",
+                            $e->getMessage());
+                    }
+                }
+            }
+        }
+        
+        /**
+         * Tests <i>setBackgroundColor</i>, <i>setForegroundColor</i> and
+         * their corresponding getter methods.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
          * @copyright 2026 All Rights Reserved
@@ -165,60 +412,131 @@
          */
         public function testColorMethods() : void
         {
-            $go = new Go();
-            
-            // Step 1 - Test Valid Values
-            
-            $this->assertSame($go, $go->setBackgroundColor("#123456"));
-            $this->assertSame("#123456", $go->getBackgroundColor());
-            
-            $this->assertSame($go, $go->setForegroundColor("#ABCDEF"));
-            $this->assertSame("#ABCDEF", $go->getForegroundColor());
-            
-            // Step 2 - Test Invalid Values
-            
-            try
+            $encoder = new class extends Go
             {
-                $go->setBackgroundColor("nope");
+                public function normalize(string $value) : string
+                {
+                    return strtoupper(trim($value));
+                }
+            };
+            
+            $testValues = [ [
+                "value"  => "#000000",
+                "result" => true
+            ], [
+                "value"  => " #000000",
+                "result" => true
+            ], [
+                "value"  => "#000000 ",
+                "result" => true
+            ], [
+                "value"  => " #000000 ",
+                "result" => true
+            ], [
+                "value"  => "#0000ff",
+                "result" => true
+            ], [
+                "value"  => "#0000FF",
+                "result" => true
+            ], [
+                "value"  => "#00ff00",
+                "result" => true
+            ], [
+                "value"  => "#00FF00",
+                "result" => true
+            ], [
+                "value"  => "#ffffff",
+                "result" => true
+            ], [
+                "value"  => "#FFFFFF",
+                "result" => true
+            ], [
+                "value"  => "#AABBCC",
+                "result" => true
+            ], [
+                "value"  => "#FGFGFG",
+                "result" => false
+            ], [
+                "value"  => "#fgfgfg",
+                "result" => false
+            ], [
+                "value"  => "#fgfgfg",
+                "result" => false
+            ], [
+                "value"  => "FFFFFF",
+                "result" => false
+            ], [
+                "value"  => "fffffff",
+                "result" => false
+            ], [
+                "value"  => " ffffff",
+                "result" => false
+            ], [
+                "value"  => "ffffff ",
+                "result" => false
+            ], [
+                "value"  => " ffffff ",
+                "result" => false
+            ], [
+                "value"  => "red",
+                "result" => false
+            ],  [
+                "value"  => "red-red-red",
+                "result" => false
+            ], [
+                "value"  => "255",
+                "result" => false
+            ],  [
+                "value"  => "255-255-255",
+                "result" => false
+            ] ];
+            
+            foreach ($testValues as $testValue)
+            {
+                extract($testValue);
                 
-                $this->fail("Exception should've been thrown!");
-            }
-            catch (\Exception $e)
-            {
-                $this->assertEquals("Invalid color provided.", $e->getMessage());
-            }
-            
-            try
-            {
-                $go->setForegroundColor("nope");
+                if ($result)
+                {
                 
-                $this->fail("Exception should've been thrown!");
+                    $this->assertSame($encoder,
+                        $encoder->setBackgroundColor($value));
+                        
+                    $this->assertSame($encoder->normalize($value),
+                        $encoder->getBackgroundColor());
+                        
+                    $this->assertSame($encoder,
+                        $encoder->setForegroundColor($value));
+                        
+                    $this->assertSame($encoder->normalize($value),
+                        $encoder->getForegroundColor());
+                }
+                else
+                {
+                    try
+                    {
+                        $encoder->setBackgroundColor($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertEquals("Invalid color provided.",
+                            $e->getMessage());
+                    }
+                    
+                    try
+                    {
+                        $encoder->setForegroundColor($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertEquals("Invalid color provided.",
+                            $e->getMessage());
+                    }
+                }
             }
-            catch (\Exception $e)
-            {
-                $this->assertEquals("Invalid color provided.", $e->getMessage());
-            }
-        }
-        
-        /*****************\
-        |* OTHER METHODS *|
-        \*****************/
-        
-        /**
-         * Tests the <i>API_ENDPOINT</i> constant.
-         * 
-         * <strong>Note:</strong> The secret is transmitted within the request
-         * so the endpoint must always use the <i>HTTPS</i> scheme.
-         * 
-         * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2026 All Rights Reserved
-         * @version   1.0.0
-         * 
-         * @return void
-         */
-        public function testApiEndpoint() : void
-        {
-            $this->assertTrue(str_starts_with(Go::API_ENDPOINT, "https://"));
         }
     }
     

@@ -145,7 +145,7 @@
                     $this->_ecc = "H";
                     break;
                 default:
-                    throw new \Exception("Unsupported ECC.");
+                    throw new \Exception("Invalid ECC value provided.");
             }
             
             return parent::setErrorCorrection($ecc);
@@ -185,7 +185,7 @@
                     $this->_format = "eps";
                     break;
                 default:
-                    throw new \Exception("Unsupported format.");
+                    throw new \Exception("Invalid format value provided.");
             }
             
             return parent::setFormat($format);
@@ -207,6 +207,8 @@
          */
         public function setBackgroundColor(string $color) : self
         {
+            $color = strtoupper(trim($color));
+            
             if (!Util::isColorValid($color))
             {
                 throw new \Exception("Invalid color provided.");
@@ -235,6 +237,8 @@
          */
         public function setForegroundColor(string $color) : self
         {
+            $color = strtoupper(trim($color));
+            
             if (!Util::isColorValid($color))
             {
                 throw new \Exception("Invalid color provided.");

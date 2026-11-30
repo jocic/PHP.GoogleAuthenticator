@@ -175,7 +175,7 @@
          * @var    string
          * @access protected
          */
-        protected string $bgColor = "#ffffff";
+        protected string $bgColor = "#FFFFFF";
         
         /**
          * Foreground color of the generated QR Code - color of the code.
@@ -399,7 +399,7 @@
             if (!in_array($ecc, [ self::ECC_LOW,
                 self::ECC_MEDIUM, self::ECC_HIGH ]))
             {
-                throw new \Exception("invalid ECC value provided.");
+                throw new \Exception("Invalid ECC value provided.");
             }
             
             $this->ecc = $ecc;
@@ -428,7 +428,7 @@
                 self::FORMAT_GIF, self::FORMAT_SVG,
                 self::FORMAT_EPS, self::FORMAT_WEBP ]))
             {
-                throw new \Exception("invalid format value provided.");
+                throw new \Exception("Invalid format value provided.");
             }
             
             $this->format = $format;

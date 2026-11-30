@@ -72,7 +72,7 @@
             $this->assertSame(5,
                 $encoder->getMargin());
                 
-            $this->assertSame("#ffffff",
+            $this->assertSame("#FFFFFF",
                 $encoder->getBackgroundColor());
                 
             $this->assertSame("#000000",
@@ -192,7 +192,7 @@
                 }
                 catch (\Exception $e)
                 {
-                    $this->assertEquals("invalid ECC value provided.",
+                    $this->assertEquals("Invalid ECC value provided.",
                         $e->getMessage());
                 }
             }
@@ -244,7 +244,7 @@
                 }
                 catch (\Exception $e)
                 {
-                    $this->assertEquals("invalid format value provided.",
+                    $this->assertEquals("Invalid format value provided.",
                         $e->getMessage());
                 }
             }

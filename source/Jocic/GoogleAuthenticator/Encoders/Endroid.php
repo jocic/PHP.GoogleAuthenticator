@@ -136,7 +136,7 @@
                     $this->_ecc = ErrorCorrectionLevel::High;
                     break;
                 default:
-                    throw new \Exception("Unsupported ECC.");
+                    throw new \Exception("Invalid ECC value provided.");
             }
             
             return parent::setErrorCorrection($ecc);
@@ -163,7 +163,7 @@
                 Encoder::FORMAT_SVG, Encoder::FORMAT_EPS,
                 Encoder::FORMAT_WEBP ]))
             {
-                throw new \Exception("Unsupported format.");
+                throw new \Exception("Invalid format value provided.");
             }
             
             return parent::setFormat($format);
@@ -185,6 +185,8 @@
          */
         public function setBackgroundColor(string $color) : self
         {
+            $color = strtoupper(trim($color));
+            
             if (!Util::isColorValid($color))
             {
                 throw new \Exception("Invalid color provided.");
@@ -215,6 +217,8 @@
          */
         public function setForegroundColor(string $color) : self
         {
+            $color = strtoupper(trim($color));
+            
             if (!Util::isColorValid($color))
             {
                 throw new \Exception("Invalid color provided.");
