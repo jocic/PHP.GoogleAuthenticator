@@ -63,17 +63,61 @@
         {
             // Step 1 - Account Object
             
-            $account = new Account("A", "B", "YPPMQXR6UGWBP3UI");
+            $accountValues = [ [
+                "service" => "A",
+                "name"    => "B",
+                "secret"  => "YPPMQXR6UGWBP3UI"
+            ], [
+                "service" => "A A",
+                "name"    => "B B",
+                "secret"  => "4DHY74TMEFDB4BQU"
+            ], [
+                "service" => "A A A",
+                "name"    => "B B B",
+                "secret"  => "SVMXWX7RN7VO4TCO"
+            ], [
+                "service" => "A A A A",
+                "name"    => "B B B B",
+                "secret"  => "GYGXWLXBNMEVHY2S"
+            ], [
+                "service" => "A A A A A",
+                "name"    => "B B B B B",
+                "secret"  => "45KIQQRDFZEV3A6O"
+            ] ];
             
-            $this->assertSame("YPPMQXR6UGWBP3UI",
-                Util::getSecret($account));
+            foreach ($accountValues as $accountValue)
+            {
+                extract($accountValue);
+                
+                $account = new Account($service, $name, $secret);
+                
+                $this->assertSame($secret,
+                    Util::getSecret($account));
+            }
             
             // Step 2 - Secret Object
             
-            $secret = new Secret("RMB4AMUMDHODBYNR");
+            $secretValues = [ [
+                "value"  => "YPPMQXR6UGWBP3UI"
+            ], [
+                "value"  => "YPPMQXR6UGWBP3UI"
+            ], [
+                "value"  => "YPPMQXR6UGWBP3UI"
+            ], [
+                "value"  => "YPPMQXR6UGWBP3UI"
+            ], [
+                "value"  => "YPPMQXR6UGWBP3UI"
+            ] ];
             
-            $this->assertSame("RMB4AMUMDHODBYNR",
-                Util::getSecret($secret));
+            foreach ($secretValues as $secretValue)
+            {
+                extract($secretValue);
+                
+                $secret = new Secret($value);
+                
+                $this->assertSame($value,
+                    Util::getSecret($secret));
+            }
         }
         
         /**
@@ -87,22 +131,33 @@
          */
         public function testOtpUri()
         {
-            $testValues = [
-                "otpauth://totp/A:B?secret=YPPMQXR6UGWBP3UI" =>
-                    [ "A", "B", "YPPMQXR6UGWBP3UI" ],
-                "otpauth://totp/A%20A:B%20B?secret=YPPMQXR6UGWBP3UI" =>
-                    [ "A A", "B B", "YPPMQXR6UGWBP3UI" ]
-            ];
+            $testValues = [ [
+                "uri" => "otpauth://totp/A:B?secret=YPPMQXR6UGWBP3UI",
+                "details" => [
+                    "service" => "A",
+                    "name"    => "B",
+                    "secret"  => "YPPMQXR6UGWBP3UI"
+                ]
+            ], [
+                "uri" => "otpauth://totp/A%20A:B%20B?secret=YPPMQXR6UGWBP3UI",
+                "details" => [
+                    "service" => "A A",
+                    "name"    => "B B",
+                    "secret"  => "YPPMQXR6UGWBP3UI"
+                ]
+            ] ];
             
-            foreach ($testValues as $testResult => $testValue)
+            foreach ($testValues as $testValue)
             {
+                extract($testValue);
+                
                 $account = new Account(
-                    $testValue[0],
-                    $testValue[1],
-                    $testValue[2]
+                    $details['service'],
+                    $details['name'],
+                    $details['secret']
                 );
                 
-                $this->assertSame($testResult,
+                $this->assertSame($uri,
                     Util::getOtpUri($account));
             }
         }
@@ -118,19 +173,32 @@
          */
         public function testFormatExtension()
         {
-            $testValues = [
-                Encoder::FORMAT_PNG  => "png",
-                Encoder::FORMAT_JPG  => "jpg",
-                Encoder::FORMAT_GIF  => "gif",
-                Encoder::FORMAT_SVG  => "svg",
-                Encoder::FORMAT_EPS  => "eps",
-                Encoder::FORMAT_WEBP => "webp"
-            ];
+            $testValues = [ [
+                "code"      => Encoder::FORMAT_PNG,
+                "extension" => "png"
+            ], [
+                "code"      => Encoder::FORMAT_JPG,
+                "extension" => "jpg"
+            ], [
+                "code"      => Encoder::FORMAT_GIF,
+                "extension" => "gif"
+            ], [
+                "code"      => Encoder::FORMAT_SVG,
+                "extension" => "svg"
+            ], [
+                "code"      => Encoder::FORMAT_EPS,
+                "extension" => "eps"
+            ], [
+                "code"      => Encoder::FORMAT_WEBP,
+                "extension" => "webp"
+            ] ];
             
-            foreach ($testValues as $testValue => $testResult)
+            foreach ($testValues as $testValue)
             {
-                $this->assertSame($testResult,
-                    Util::getFormatExtension($testValue));
+                extract($testValue);
+                
+                $this->assertSame($extension,
+                    Util::getFormatExtension($code));
             }
             
             $this->assertSame(null, Util::getFormatExtension(-1));
@@ -151,31 +219,83 @@
          */
         public function testColorValid()
         {
-            $testValues = [
-                "#000000"     => true,
-                " #000000"    => true,
-                "#000000 "    => true,
-                " #000000 "   => true,
-                "#0000ff"     => true,
-                "#00FF00"     => true,
-                "#ffffff"     => true,
-                "#FFFFFF"     => true,
-                "#AABBCC"     => true,
-                "#FGFGFG"     => false,
-                "#fgfgfg"     => false,
-                "ffffff"      => false,
-                " ffffff"     => false,
-                " ffffff "    => false,
-                "red"         => false,
-                "red-red-red" => false,
-                "255"         => false,
-                "255-255-255" => false,
-            ];
+            $testValues = [ [
+                "value" => "#000000",
+                "valid" => true
+            ], [
+                "value" => " #000000",
+                "valid" => true
+            ], [
+                "value" => "#000000 ",
+                "valid" => true
+            ], [
+                "value" => " #000000 ",
+                "valid" => true
+            ], [
+                "value" => "#0000ff",
+                "valid" => true
+            ], [
+                "value" => "#0000FF",
+                "valid" => true
+            ], [
+                "value" => "#00ff00",
+                "valid" => true
+            ], [
+                "value" => "#00FF00",
+                "valid" => true
+            ], [
+                "value" => "#ffffff",
+                "valid" => true
+            ], [
+                "value" => "#FFFFFF",
+                "valid" => true
+            ], [
+                "value" => "#AABBCC",
+                "valid" => true
+            ], [
+                "value" => "#FGFGFG",
+                "valid" => false
+            ], [
+                "value" => "#fgfgfg",
+                "valid" => false
+            ], [
+                "value" => "#fgfgfg",
+                "valid" => false
+            ], [
+                "value" => "FFFFFF",
+                "valid" => false
+            ], [
+                "value" => "fffffff",
+                "valid" => false
+            ], [
+                "value" => " ffffff",
+                "valid" => false
+            ], [
+                "value" => "ffffff ",
+                "valid" => false
+            ], [
+                "value" => " ffffff ",
+                "valid" => false
+            ], [
+                "value" => "red",
+                "valid" => false
+            ],  [
+                "value" => "red-red-red",
+                "valid" => false
+            ], [
+                "value" => "255",
+                "valid" => false
+            ],  [
+                "value" => "255-255-255",
+                "valid" => false
+            ] ];
             
-            foreach ($testValues as $testValue => $testResult)
+            foreach ($testValues as $testValue)
             {
-                $this->assertSame($testResult,
-                    Util::isColorValid($testValue));
+                extract($testValue);
+                
+                $this->assertSame($valid,
+                    Util::isColorValid($value));
             }
         }
     }
