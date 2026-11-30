@@ -343,15 +343,29 @@
          */
         public function getEmbeddable() : string|null
         {
+            // Step 1 - Check If Encoding Exists
+            
             if ($this->encoding === null)
             {
                 return null;
             }
             
+            // Step 2 - Handle Encoding Formats
+            
             $ext = Util::getFormatExtension($this->format);
             
-            return "data:image/$ext;base64," .
-                (new Base64())->encode($this->encoding);
+            if ($ext == "svg")
+            {
+                return "data:image/svg+xml;base64," .
+                    (new Base64())->encode($this->encoding);
+            }
+            else if (in_array($ext, [ "png", "jpg", "gif", "webp" ]))
+            {
+                return "data:image/$ext;base64," .
+                    (new Base64())->encode($this->encoding);
+            }
+            
+            return null;
         }
         
         /***************\

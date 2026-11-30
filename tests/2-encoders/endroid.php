@@ -33,6 +33,7 @@
     
     use Jocic\GoogleAuthenticator\Encoder;
     use Jocic\GoogleAuthenticator\Encoders\Endroid;
+    use Jocic\GoogleAuthenticator\Helpers\Util;
     
     /**
      * <i>TestEndroid</i> class is used for testing method implementation
@@ -517,6 +518,103 @@
                             $e->getMessage());
                     }
                 }
+            }
+        }
+        
+        /****************\
+        |* CORE METHODS *|
+        \****************/
+        
+        /**
+         * Tests <i>process</i> methods.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @return void
+         */
+        public function testProcess() : void
+        {
+            $encoder = new Endroid();
+            
+            $testValues = [ [
+                "size"       => 200,
+                "ecc"        => Encoder::ECC_LOW,
+                "format"     => Encoder::FORMAT_PNG,
+                "margin"     => 5,
+                "background" => "#ffffff",
+                "foreground" => "#000000",
+                "data"       => "A A A",
+                "encoding"   => "endroid-1.png",
+                "embeddable" => "endroid-1.txt"
+            ], [
+                "size"       => 300,
+                "ecc"        => Encoder::ECC_MEDIUM,
+                "format"     => Encoder::FORMAT_GIF,
+                "margin"     => 10,
+                "background" => "#000000",
+                "foreground" => "#ffffff",
+                "data"       => "B B B",
+                "encoding"   => "endroid-2.gif",
+                "embeddable" => "endroid-2.txt"
+            ], [
+                "size"       => 400,
+                "ecc"        => Encoder::ECC_HIGH,
+                "format"     => Encoder::FORMAT_SVG,
+                "margin"     => 15,
+                "background" => "#ffff00",
+                "foreground" => "#0000ff",
+                "data"       => "C C C",
+                "encoding"   => "endroid-3.svg",
+                "embeddable" => "endroid-3.txt"
+            ], [
+                "size"       => 500,
+                "ecc"        => Encoder::ECC_LOW,
+                "format"     => Encoder::FORMAT_EPS,
+                "margin"     => 20,
+                "background" => "#ff00ff",
+                "foreground" => "#00ff00",
+                "data"       => "D D D",
+                "encoding"   => "endroid-4.eps",
+                "embeddable" => "endroid-4.txt"
+            ], [
+                "size"       => 600,
+                "ecc"        => Encoder::ECC_MEDIUM,
+                "format"     => Encoder::FORMAT_WEBP,
+                "margin"     => 20,
+                "background" => "#00ffff",
+                "foreground" => "#ff0000",
+                "data"       => "E E E",
+                "encoding"   => "endroid-5.webp",
+                "embeddable" => "endroid-5.txt"
+            ] ];
+            
+            foreach ($testValues as $testValue)
+            {
+                extract($testValue);
+                
+                $encoder->setSize($size);
+                $encoder->setErrorCorrection($ecc);
+                $encoder->setFormat($format);
+                $encoder->setMargin($margin);
+                $encoder->setBackgroundColor($background);
+                $encoder->setForegroundColor($foreground);
+                $encoder->setData($data);
+                
+                $this->assertTrue($encoder->process());
+                
+                $encoding = file_get_contents(join(DIRECTORY_SEPARATOR, [
+                    __DIR__, "qr-codes", $encoding ]));
+                
+                $this->assertEquals($encoding,
+                    $encoder->getEncoding());
+                
+                $embeddable = file_get_contents(join(DIRECTORY_SEPARATOR, [
+                    __DIR__, "qr-codes", $embeddable ]));
+                
+                $this->assertEquals(trim($embeddable),
+                    $encoder->getEmbeddable());
             }
         }
     }
