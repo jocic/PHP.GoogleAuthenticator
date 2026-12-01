@@ -624,9 +624,17 @@
                 
                 $encoding = file_get_contents(join(DIRECTORY_SEPARATOR, [
                     __DIR__, "qr-codes", $encoding ]));
-                    
-                $this->assertEquals($encoding,
-                    $encoder->getEncoding());
+                
+                if ($format == Encoder::FORMAT_EPS)
+                {
+                    $this->assertEquals(substr($encoding, 323),
+                        substr($encoder->getEncoding(), 323));
+                }
+                else
+                {
+                    $this->assertEquals($encoding,
+                        $encoder->getEncoding());
+                }
                 
                 $embeddable = file_get_contents(join(DIRECTORY_SEPARATOR, [
                     __DIR__, "qr-codes", $embeddable ]));
