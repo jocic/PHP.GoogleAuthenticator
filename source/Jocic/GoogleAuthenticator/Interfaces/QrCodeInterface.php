@@ -65,7 +65,7 @@
         |* CORE METHODS *|
         \****************/
         
-        public function generate(Account $account, bool $force) : bool;
+        public function generate(Account $account) : bool;
     }
     
 ?>

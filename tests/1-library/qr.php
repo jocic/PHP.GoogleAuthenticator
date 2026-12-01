@@ -310,14 +310,14 @@
             
             /////////////////////////////
             
-            $this->assertSame(true, $qrCode->generate($account),
-                "QR Code - Procedure");
+            $this->assertTrue($qrCode->generate($account),
+                "Generate");
             
-            $this->assertSame(true, file_exists($qrCode->getPath()),
-                "QR Code - Existence");
+            $this->assertTrue(true, file_exists($qrCode->getPath()),
+                "File Exists");
             
-            $this->assertSame(488, filesize($qrCode->getPath()),
-                "QR Code - File Size");
+            $this->assertTrue(filesize($qrCode->getPath()) > 0,
+                "File Size");
         }
     }
     

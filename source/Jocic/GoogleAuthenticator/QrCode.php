@@ -273,7 +273,7 @@
          * @return bool
          *   Value <i>TRUE</i> if the QR Code was generated, and vice versa.
          */
-        public function generate(Account $account, bool $force = false) : bool
+        public function generate(Account $account) : bool
         {
             // Step 1 - Resolve QR Code Path
             
@@ -300,11 +300,6 @@
             $this->resolvePath();
             
             // Step 2 - Generate QR Code
-            
-            if (file_exists($this->path) && !$force)
-            {
-                return true;
-            }
             
             $otpUri = Util::getOtpUri($account);
             

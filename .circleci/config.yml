@@ -20,7 +20,7 @@ jobs:
           command: ./scripts/phpunit.sh --coverage-clover ./build/logs/clover.xml
       - run:
           name: Upload coverage to Coveralls
-          command: ./scripts/coveralls.sh
+          command: ./scripts/coveralls.sh -x ./build/logs/clover.xml -o ./build/logs/coveralls.json
           max_auto_reruns: 3
           when: on_success
 
