@@ -7,6 +7,9 @@ jobs:
     steps:
       - checkout
       - run:
+          name: Prepare system
+          command: ./scripts/prepare-system.sh
+      - run:
           name: Install dependencies
           command: ./scripts/composer.sh install --no-interaction
       - run:
