@@ -9,8 +9,6 @@
     
     require __DIR__ . "/vendor/autoload.php";
     
-    /////////////////////////////////////////////////
-    
     use Jocic\GoogleAuthenticator\Secret;
     
     /////////////////////////////////////////////////
