@@ -112,17 +112,26 @@
          * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
-         * @param string|null $value
-         *   Secret that should be set - otherwise the secret will be
-         *   generated automatically upon object instantiation.
+         * @param mixed $param
+         *   Secret that should be set ex. <i>2YT6OR77R2F4YV6W</i> or code of
+         *   the method should be used to generate a new one ex. <i>1</i> for
+         *   <i>METHOD_NUMERICAL</i>.
          */
-        public function __construct(string|null $value = null)
+        public function __construct(mixed $param = null)
         {
             $this->encoder = new Base32();
             
-            if ($value == null)
+            ////////////////////////////////////////
+            
+            $value = $param;
+            
+            if ($param === null)
             {
                 $value = $this->generateValue();
+            }
+            else if (is_numeric($param))
+            {
+                $value = $this->generateValue($param);
             }
             
             $this->setValue($value);
@@ -190,7 +199,7 @@
          * 
          * @param integer $method
          *   Method used for generating the secret. Default value
-         *   corresponds to the <i>M_BASE</i> constant.
+         *   corresponds to the <i>METHOD_BASE</i> constant.
          * @return string
          *   Value of the secret - randomly-generated.
          */
@@ -215,7 +224,7 @@
          * 
          * @param integer $method
          *   Method used for generating the secret. Default value
-         *   corresponds to the <i>M_BASE</i> constant.
+         *   corresponds to the <i>METHOD_BASE</i> constant.
          * @return string
          *   Value of the secret - randomly-generated.
          */
