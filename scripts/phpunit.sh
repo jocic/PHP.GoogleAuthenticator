@@ -54,4 +54,4 @@ elif [ -z "$probe_phpunit" ]; then
     echo "Error: You don't have PHPUnit installed - check Composer's dependencies." && exit 1;
 fi
 
-php "$phpunit_location" --configuration "./phpunit.xml" "$@" && exit $?;
+php -d pcov.enabled=1 "$phpunit_location" --configuration "./phpunit.xml" "$@" && exit $?;

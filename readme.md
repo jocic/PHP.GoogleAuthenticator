@@ -51,6 +51,8 @@ Additionally, you should have the following PHP extensions installed as well:
 apt-get install php-curl php-gd php-mbstring php-xml -y
 ```
 
+**Note:** `CURL` and `GD` are needed for production, the rest for development.
+
 ## Installation
 
 There's two ways you can add **Google Authenticator** library to your project:

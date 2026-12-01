@@ -1,0 +1,30 @@
+version: 2.1
+
+jobs:
+  build:
+    docker:
+      - image: cimg/php:8.5
+    steps:
+      - checkout
+      - run:
+          name: Install dependencies
+          command: ./scripts/composer.sh install --no-interaction
+      - run:
+          name: Print info
+          command: ./scripts/print-info.sh
+      - run:
+          name: Prepare build
+          command: ./scripts/prepare-build.sh
+      - run:
+          name: Run PHPUnit with Clover coverage
+          command: ./scripts/phpunit.sh --coverage-clover ./build/logs/clover.xml
+      - run:
+          name: Upload coverage to Coveralls
+          command: ./scripts/coveralls.sh
+          max_auto_reruns: 3
+          when: on_success
+
+workflows:
+  build-and-test:
+    jobs:
+      - build
