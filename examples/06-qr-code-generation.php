@@ -1,7 +1,7 @@
 <?php
     
     /**
-     * Example -6: QR Code Generation
+     * Example 06: QR Code Generation
      *
      * Demonstrates how to generate a QR code for an account using the
      * built-in Endroid encoder (local, no external API required). The QR
@@ -35,7 +35,7 @@
     $account = new Account();
     
     $account->setService("Admin Section");
-    $account->setName("john@doe.com");
+    $account->setIdentifier("john@doe.com");
     $account->setSecret("RMB4AMUMDHODBYNR");
     
     if ($qrCode->generate($account))

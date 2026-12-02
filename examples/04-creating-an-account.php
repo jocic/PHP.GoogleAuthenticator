@@ -22,19 +22,19 @@
     );
     
     echo "Account\n";
-    echo "  Service: " . $account_1->getService() . "\n";
-    echo "  Name:    " . $account_1->getName() . "\n";
-    echo "  Secret:  " . $account_1->getSecret()->getValue() . "\n\n";
+    echo "  Service:    " . $account_1->getService() . "\n";
+    echo "  Identifier: " . $account_1->getIdentifier() . "\n";
+    echo "  Secret:     " . $account_1->getSecret()->getValue() . "\n\n";
     
     /////////////////////////////////////////////////
     
     $account_2 = new Account();
     
     $account_2->setService("Hosting ABC");
-    $account_2->setName("jane@doe.com");
+    $account_2->setIdentifier("jane@doe.com");
     $account_2->setSecret(new Secret());
     
     echo "Account\n";
-    echo "  Service: " . $account_2->getService() . "\n";
-    echo "  Name:    " . $account_2->getName() . "\n";
-    echo "  Secret:  " . $account_2->getSecret()->getValue() . "\n";
+    echo "  Service:    " . $account_2->getService() . "\n";
+    echo "  Identifier: " . $account_2->getIdentifier() . "\n";
+    echo "  Secret:     " . $account_2->getSecret()->getValue() . "\n";
