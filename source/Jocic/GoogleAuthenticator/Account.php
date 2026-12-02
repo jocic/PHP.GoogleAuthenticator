@@ -51,9 +51,9 @@
          * <strong>Note:</strong> This line will be shown in the 2FA apps.
          * 
          * @var    string|null
-         * @access private
+         * @access protected
          */
-        private string|null $service = null;
+        protected string|null $service = null;
         
         /**
          * Identifier of the account, ex. <i>john@doe.com</i>.
@@ -61,25 +61,25 @@
          * <strong>Note:</strong> This line will be shown in the 2FA apps.
          * 
          * @var    string|null
-         * @access private
+         * @access protected
          */
-        private string|null $identifier = null;
+        protected string|null $identifier = null;
         
         /**
          * Secret of the account, ex. <i>RMB4AMUMDHODBYNR</i>.
          * 
          * @var    Secret|null
-         * @access private
+         * @access protected
          */
-        private Secret|null $secret = null;
+        protected Secret|null $secret = null;
         
         /**
          * Password of the account.
          * 
          * @var    Password|null
-         * @access private
+         * @access protected
          */
-        private Password|null $password = null;
+        protected Password|null $password = null;
         
         /*******************\
         |* MAGIC FUNCTIONS *|

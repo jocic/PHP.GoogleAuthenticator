@@ -84,7 +84,7 @@
          * @var    int
          * @access protected
          */
-        private int $algorithm = self::HASH_SHA1;
+        protected int $algorithm = self::HASH_SHA1;
         
         /**
          * Length of the generated TOTP.
@@ -92,7 +92,7 @@
          * @var    int
          * @access protected
          */
-        private int $length = 6;
+        protected int $length = 6;
         
         /**
          * Refresh period of the TOTP expressed in seconds.
@@ -100,7 +100,7 @@
          * @var    int
          * @access protected
          */
-        private int $period = 30;
+        protected int $period = 30;
         
         /***************\
         |* GET METHODS *|

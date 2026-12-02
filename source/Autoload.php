@@ -31,42 +31,45 @@
     
     // Step 1 - Define Autoload Function
     
-    /**
-     * Loads a desired class from the project's source directory.
-     * 
-     * @author    Djordje Jocic <office@djordjejocic.com>
-     * @copyright 2026 All Rights Reserved
-     * @version   1.0.0
-     * 
-     * @param string $class_name
-     *   Name of the class, ex. <i>Jocic\GoogleAuthenticator\Secret</i>.
-     * @return bool
-     *   Value <i>TRUE</i> if the class was included, and vice versa.
-     */
-    function load_google_authenticator_class($class_name)
+    if (!function_exists("load_google_authenticator_class"))
     {
-        // Step 1 - Check If Class Was Defined
-        
-        if (class_exists($class_name, false))
+        /**
+         * Loads a desired class from the project's source directory.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @param string $class_name
+         *   Name of the class, ex. <i>Jocic\GoogleAuthenticator\Secret</i>.
+         * @return bool
+         *   Value <i>TRUE</i> if the class was included, and vice versa.
+         */
+        function load_google_authenticator_class($class_name)
         {
-            return true;
-        }
-        
-        // Step 2 - Include Class If It Exists
-        
-        $class_location = join(DIRECTORY_SEPARATOR, [
-            __DIR__,
-            str_replace("\\", DIRECTORY_SEPARATOR, $class_name)
-        ]) . ".php";
-        
-        if (is_file($class_location))
-        {
-            include $class_location;
+            // Step 1 - Check If Class Was Defined
             
-            return true;
+            if (class_exists($class_name, false))
+            {
+                return true;
+            }
+            
+            // Step 2 - Include Class If It Exists
+            
+            $class_location = join(DIRECTORY_SEPARATOR, [
+                __DIR__,
+                str_replace("\\", DIRECTORY_SEPARATOR, $class_name)
+            ]) . ".php";
+            
+            if (is_file($class_location))
+            {
+                include $class_location;
+                
+                return true;
+            }
+            
+            return false;
         }
-        
-        return false;
     }
     
     // Step 2 - Register Autoload Function

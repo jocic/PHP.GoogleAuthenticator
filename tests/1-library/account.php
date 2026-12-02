@@ -312,8 +312,8 @@
                     }
                     catch (\Exception $e)
                     {
-                        $this->assertTrue(
-                            strlen($e->getMessage()) > 0);
+                        $this->assertEquals($e->getMessage(),
+                            "Invalid value");
                     }
                 }
             }
@@ -330,6 +330,8 @@
          */
         public function testUriMethod() : void
         {
+            // Step 1 - Test Regular Use-Cases
+            
             $testValues = [ [
                 "service"    => "Admin Section",
                 "identifier" => "john@doe.com",
@@ -391,6 +393,36 @@
                 
                 $this->assertEquals($expected,
                     $account->getUri());
+            }
+            
+            // Step 2 - Test Edge Cases
+            
+            $account = new class extends Account
+            {
+                public function __construct()
+                {
+                    parent::__construct();
+                    
+                    $this->password = new class extends Password {
+                    
+                        public function __construct()
+                        {
+                            $this->algorithm = -1;
+                        }
+                    };
+                }
+            };
+            
+            try
+            {
+                $uri = $account->getUri();
+                
+                $this->fail("Exception should've been thrown!");
+            }
+            catch (\Exception $e)
+            {
+                $this->assertEquals($e->getMessage(),
+                    "Unsupported algorithm");
             }
         }
     }

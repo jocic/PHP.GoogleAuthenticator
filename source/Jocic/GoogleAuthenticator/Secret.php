@@ -178,7 +178,7 @@
             
             if (!$this->isValid($value))
             {
-                throw new \Exception("Invalid secret provided: $value");
+                throw new \Exception("Invalid value");
             }
             
             $this->value = $value;
@@ -239,7 +239,7 @@
                 case self::METHOD_BINARY:
                     return $this->__generateValue_BINARY();
                 default:
-                    throw new \Exception("Invalid method selected.");
+                    throw new \Exception("Invalid method");
             }
             
             return "";

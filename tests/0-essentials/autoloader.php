@@ -45,6 +45,28 @@
         \*********************/
         
         /**
+         * Tests the project's autoloader registration.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @return void
+         */
+        public function testRegisteration()
+        {
+            spl_autoload_unregister("load_google_authenticator_class");
+            
+            $this->assertFalse(in_array("load_google_authenticator_class",
+                spl_autoload_functions()));
+            
+            include __DIR__ . "/../../source/Autoload.php";
+            
+            $this->assertTrue(in_array("load_google_authenticator_class",
+                spl_autoload_functions()));
+        }
+        
+        /**
          * Tests the project's autoloading function.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
@@ -53,7 +75,7 @@
          * 
          * @return void
          */
-        public function testFunction()
+        public function testLoader()
         {
             $testValues = [ [
                 "class"  => "\Jocic\GoogleAuthenticator\Account",

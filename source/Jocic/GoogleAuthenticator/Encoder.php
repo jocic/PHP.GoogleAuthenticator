@@ -388,7 +388,7 @@
         {
             if ($size < 100 || $size > 1000)
             {
-                throw new \Exception("Invalid size provided.");
+                throw new \Exception("Invalid size");
             }
             
             $this->size = $size;
@@ -413,7 +413,7 @@
             if (!in_array($ecc, [ self::ECC_LOW,
                 self::ECC_MEDIUM, self::ECC_HIGH ]))
             {
-                throw new \Exception("Invalid ECC value provided.");
+                throw new \Exception("Invalid ECC");
             }
             
             $this->ecc = $ecc;
@@ -442,7 +442,7 @@
                 self::FORMAT_GIF, self::FORMAT_SVG,
                 self::FORMAT_EPS, self::FORMAT_WEBP ]))
             {
-                throw new \Exception("Invalid format value provided.");
+                throw new \Exception("Invalid format");
             }
             
             $this->format = $format;
@@ -467,7 +467,7 @@
         {
             if ($margin < 0 || $margin > 50)
             {
-                throw new \Exception("Invalid margin provided.");
+                throw new \Exception("Invalid margin");
             }
             
             $this->margin = $margin;
@@ -493,7 +493,7 @@
             
             if (!Util::isColorValid($color))
             {
-                throw new \Exception("Invalid color provided.");
+                throw new \Exception("Invalid color");
             }
             
             $this->bgColor = $color;
@@ -519,7 +519,7 @@
             
             if (!Util::isColorValid($color))
             {
-                throw new \Exception("Invalid color provided.");
+                throw new \Exception("Invalid color");
             }
             
             $this->fgColor = $color;
@@ -545,7 +545,7 @@
             
             if (strlen($data) == 0)
             {
-                throw new \Exception("Invalid data provided.");
+                throw new \Exception("Invalid data");
             }
             
             $this->data = $data;

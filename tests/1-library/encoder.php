@@ -159,8 +159,8 @@
                     }
                     catch (\Exception $e)
                     {
-                        $this->assertTrue(
-                            strlen($e->getMessage()) > 0);
+                        $this->assertEquals($e->getMessage(),
+                            "Invalid size");
                     }
                 }
             }
@@ -224,8 +224,8 @@
                     }
                     catch (\Exception $e)
                     {
-                        $this->assertTrue(
-                            strlen($e->getMessage()) > 0);
+                        $this->assertEquals($e->getMessage(),
+                            "Invalid ECC");
                     }
                 }
             }
@@ -298,8 +298,8 @@
                     }
                     catch (\Exception $e)
                     {
-                        $this->assertTrue(
-                            strlen($e->getMessage()) > 0);
+                        $this->assertEquals($e->getMessage(),
+                            "Invalid format");
                     }
                 }
             }
@@ -393,8 +393,8 @@
                     }
                     catch (\Exception $e)
                     {
-                        $this->assertTrue(
-                            strlen($e->getMessage()) > 0);
+                        $this->assertEquals($e->getMessage(),
+                            "Invalid margin");
                     }
                 }
             }
@@ -519,8 +519,8 @@
                     }
                     catch (\Exception $e)
                     {
-                        $this->assertTrue(
-                            strlen($e->getMessage()) > 0);
+                        $this->assertEquals($e->getMessage(),
+                            "Invalid color");
                     }
                     
                     try
@@ -531,8 +531,8 @@
                     }
                     catch (\Exception $e)
                     {
-                        $this->assertTrue(
-                            strlen($e->getMessage()) > 0);
+                        $this->assertEquals($e->getMessage(),
+                            "Invalid color");
                     }
                 }
             }
@@ -617,8 +617,8 @@
                     }
                     catch (\Exception $e)
                     {
-                        $this->assertTrue(
-                            strlen($e->getMessage()) > 0);
+                        $this->assertEquals($e->getMessage(),
+                            "Invalid data");
                     }
                 }
             }

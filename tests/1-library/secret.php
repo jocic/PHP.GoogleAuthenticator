@@ -103,7 +103,6 @@
             
             foreach ($validValues as $testValue)
             {
-                
                 $secret->setValue($testValue);
                 
                 $this->assertSame($secret->normalize($testValue),
@@ -134,8 +133,8 @@
                 }
                 catch (\Exception $e)
                 {
-                    $this->assertEquals("Invalid secret provided: $testValue",
-                        $e->getMessage());
+                    $this->assertEquals($e->getMessage(),
+                        "Invalid value");
                 }
             }
         }
@@ -254,8 +253,8 @@
             }
             catch (\Exception $e)
             {
-                $this->assertEquals("Invalid method selected.",
-                    $e->getMessage());
+                $this->assertEquals($e->getMessage(),
+                    "Invalid method");
             }
         }
     }

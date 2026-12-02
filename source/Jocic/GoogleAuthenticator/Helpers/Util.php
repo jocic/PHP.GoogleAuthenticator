@@ -78,7 +78,7 @@
             }
             else
             {
-                throw new \Exception("Secret couldn't be extracted.");
+                throw new \Exception("Unsupported type");
             }
             
             return $secret;

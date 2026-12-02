@@ -165,8 +165,8 @@
                 }
                 catch (\Exception $e)
                 {
-                    $this->assertTrue(
-                        strlen($e->getMessage()) > 0);
+                    $this->assertEquals($e->getMessage(),
+                        "Unsupported type");
                 }
             }
         }

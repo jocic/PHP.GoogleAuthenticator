@@ -301,9 +301,7 @@
             
             // Step 2 - Generate QR Code
             
-            $otpUri = Util::getOtpUri($account);
-            
-            $this->encoder->setData($otpUri);
+            $this->encoder->setData($account->getUri());
             
             if ($this->encoder->process())
             {
