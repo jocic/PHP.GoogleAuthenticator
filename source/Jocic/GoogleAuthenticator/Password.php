@@ -170,8 +170,8 @@
          */
         public function setAlgorithm(int $hash) : self
         {
-            if (!in_array($hash, [
-                HASH_SHA1, HASH_SHA256, HASH_SHA512]))
+            if (!in_array($hash, [ self::HASH_SHA1,
+                self::HASH_SHA256, self::HASH_SHA512]))
             {
                 throw new \Exception("Invalid algorithm selected.");
             }
@@ -265,63 +265,6 @@
             return $this->calculateTimeCode($timeBasedPassword);
         }
         
-        /**
-         * Returns the TOTP URI.
-         * 
-         * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2026 All Rights Reserved
-         * @version   1.0.0
-         * 
-         * @param Account $account
-         *   Account that should be used in the derivation.
-         * @return string
-         *   OTP URI formatted as: <i>otpauth://totp/%s:%s?secret=%s</i>
-         */
-        public function uri(string $secret, string $service = "",
-            string $account = "") : string
-        {
-            // Step 1 - Prepare URI Parameters
-            
-            if (empty($service))
-            {
-                $service = "Default Service";
-            }
-            
-            if (empty($account))
-            {
-                $account = "N/A";
-            }
-            
-            switch ($this->algorithm)
-            {
-                case self::HASH_SHA1:
-                    $algorithm = "SHA1";
-                case self::HASH_SHA256:
-                    $algorithm = "SHA256";
-                    break;
-                case self::HASH_SHA512:
-                    $algorithm = "SHA512";
-                    break;
-                default:
-                    throw new \Exception("Unsupported algorithm");
-            }
-            
-            $service   = rawurlencode($service);
-            $account   = rawurlencode($account);
-            $secret    = rawurlencode($secret);
-            $algorithm = rawurlencode($algorithm);
-            $length    = intval($this->length);
-            $period    = intval($this->period);
-            
-            // Step 2 - Generate URI
-            
-            $uriPattern = "otpauth://totp/%s:%s?secret=%s" .
-                "&algorithm=%s&digits=%s&period=%s";
-            
-            return sprintf($uriPattern,
-                $service, $account, $secret, $algorithm, $length, $period);
-        }
-        
         /*****************\
         |* OTHER METHODS *|
         \*****************/
@@ -400,7 +343,7 @@
          * @param string $timeBasedPassword
          *   Time-based password that should be used in the calculation.
          * @return string
-         *   Calculated 6-digit time code.
+         *   Calculated TOTP.
          */
         private function calculateTimeCode(string $timeBasedPassword) : string
         {

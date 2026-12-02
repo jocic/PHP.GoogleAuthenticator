@@ -62,8 +62,6 @@
         \****************/
         
         public function generate(string $secret, int $offset) : string;
-        public function uri(string $secret, string $service,
-            string $account) : string;
     }
     
 ?>
