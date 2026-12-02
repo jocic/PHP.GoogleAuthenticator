@@ -1,7 +1,7 @@
 <?php
     
     /**
-     * Example 4: Creating an Account
+     * Example 04: Creating an Account
      *
      * Demonstrates how to create an Account that bundles a service name,
      * an account name, and a secret together. Accounts are used for code

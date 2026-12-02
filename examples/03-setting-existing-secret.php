@@ -1,7 +1,7 @@
 <?php
     
     /**
-     * Example 3: Setting an Existing Secret
+     * Example 03: Setting an Existing Secret
      *
      * Demonstrates how to set a previously generated (or imported) secret
      * value on a new Secret instance.
