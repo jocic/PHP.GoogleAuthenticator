@@ -33,6 +33,7 @@
     
     use Jocic\GoogleAuthenticator\Secret;
     use Jocic\GoogleAuthenticator\Account;
+    use Jocic\GoogleAuthenticator\Password;
     
     /**
      * <i>TestAccount</i> class is used for testing method implementation
@@ -65,10 +66,92 @@
                 $account->getService());
             
             $this->assertSame(null,
-                $account->getName());
+                $account->getIdentifier());
             
             $this->assertSame(null,
                 $account->getSecret());
+            
+            $this->assertNotNull(
+                $account->getPassword());
+        }
+        
+        /***************\
+        |* CONSTRUCTOR *|
+        \***************/
+        
+        /**
+         * Tests constructor of the class.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @return void
+         */
+        public function testConstructor() : void
+        {
+            $testValues = [ [
+                "service"    => null,
+                "identifier" => null,
+                "secret"     => null
+            ], [
+                "service"    => "",
+                "identifier" => null,
+                "secret"     => null
+            ], [
+                "service"    => "",
+                "identifier" => "",
+                "secret"     => null
+            ], [
+                "service"    => "A",
+                "identifier" => null,
+                "secret"     => null
+            ], [
+                "service"    => "A",
+                "identifier" => "B",
+                "secret"     => null
+            ], [
+                "service"    => "A",
+                "identifier" => "B",
+                "secret"     => "RMB4AMUMDHODBYNR"
+            ], [
+                "service"    => "A",
+                "identifier" => "B",
+                "secret"     => new Secret("RMB4AMUMDHODBYNR")
+            ] ];
+            
+            foreach ($testValues as $testValue)
+            {
+                extract($testValue);
+                
+                $account = new Account(
+                    $service,
+                    $identifier,
+                    $secret
+                );
+                
+                $this->assertSame($service,
+                    $account->getService());
+                
+                $this->assertSame($identifier,
+                    $account->getIdentifier());
+                
+                if ($secret instanceof Secret)
+                {
+                    $this->assertSame($secret->getValue(),
+                        $account->getSecret()->getValue());
+                }
+                else if (is_string($secret))
+                {
+                    $this->assertSame($secret,
+                        $account->getSecret()->getValue());
+                }
+                else
+                {
+                    $this->assertSame(null,
+                        $account->getSecret());
+                }
+            }
         }
         
         /*********************\
@@ -94,26 +177,35 @@
                 }
             };
             
-            $testValues = [
-                "Hosting ABC",
-                "FastFood Joint",
-                "That Shop",
-                "Hosting ABC ",
-                " FastFood Joint",
-                " That Shop ",
-            ];
+            $testValues = [ [
+                "value" => "A"
+            ], [
+                "value" => "A B"
+            ], [
+                "value" => "A B C"
+            ], [
+                "value" => "A B C D"
+            ], [
+                "value" => " AAAA"
+            ], [
+                "value" => "AAAA "
+            ], [
+                "value" => " AAAA "
+            ] ];
             
             foreach ($testValues as $testValue)
             {
-                $account->setService($testValue);
+                extract($testValue);
                 
-                $this->assertSame($account->normalize($testValue),
+                $account->setService($value);
+                
+                $this->assertSame($account->normalize($value),
                     $account->getService());
             }
         }
         
         /**
-         * Tests <i>setName</i> & <i>getName</i> methods.
+         * Tests <i>setIdentifier</i> & <i>getIdentifier</i> methods.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
          * @copyright 2026 All Rights Reserved
@@ -121,31 +213,40 @@
          * 
          * @return void
          */
-        public function testNameMethods() : void
+        public function testIdentifierMethods() : void
         {
             $account = new class extends Account
             {
                 public function normalize(string $value) : string
                 {
-                    return $this->normalizeName($value);
+                    return $this->normalizeIdentifier($value);
                 }
             };
             
-            $testValues = [
-                "John Doe",
-                "john@doe.com",
-                "Buyer McBuyerson",
-                "John Doe ",
-                " john@doe.com",
-                " Buyer McBuyerson "
-            ];
+            $testValues = [ [
+                "value" => "John Doe"
+            ], [
+                "value" => "john@doe.com"
+            ], [
+                "value" => "Jane Doe"
+            ], [
+                "value" => "jane@doe.com"
+            ], [
+                "value" => " John 123"
+            ], [
+                "value" => "John 123 "
+            ], [
+                "value" => " John 123 "
+            ] ];
             
             foreach ($testValues as $testValue)
             {
-                $account->setName($testValue);
+                extract($testValue);
                 
-                $this->assertSame($account->normalize($testValue),
-                    $account->getName());
+                $account->setIdentifier($value);
+                
+                $this->assertSame($account->normalize($value),
+                    $account->getIdentifier());
             }
         }
         
@@ -162,35 +263,64 @@
         {
             $account = new Account();
             
-            $testValues = [
-                new Secret(),
-                "YPPMQXR6UGWBP3UI",
-                new Secret("RMB4AMUMDHODBYNR")
-            ];
+            $testValues = [ [
+                "value" => "3ALNHKER6VP7XK67",
+                "valid" => true
+            ], [
+                "value" => "PZUL4EXYQNMX7XZV",
+                "valid" => true
+            ], [
+                "value" => new Secret("3ALNHKER6VP7XK67"),
+                "valid" => true
+            ], [
+                "value" => new Secret("PZUL4EXYQNMX7XZV"),
+                "valid" => true
+            ], [
+                "value" => "3ALNHKER6V7XK67",
+                "valid" => false
+            ], [
+                "value" => "PZUL4EXYQNMX7XZVP",
+                "valid" => false
+            ] ];
             
             foreach ($testValues as $testValue)
             {
-                $account->setSecret($testValue);
+                extract($testValue);
                 
-                if ($testValue instanceof Secret)
+                if ($valid)
                 {
-                    $this->assertSame($testValue->getValue(),
-                        $account->getSecret()->getValue());
+                    $account->setSecret($value);
+                    
+                    if ($value instanceof Secret)
+                    {
+                        $this->assertSame($value->getValue(),
+                            $account->getSecret()->getValue());
+                    }
+                    else
+                    {
+                        $this->assertSame($value,
+                            $account->getSecret()->getValue());
+                    }
                 }
                 else
                 {
-                    $this->assertSame($testValue,
-                        $account->getSecret()->getValue());
+                    try
+                    {
+                        $account->setSecret($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertTrue(
+                            strlen($e->getMessage()) > 0);
+                    }
                 }
             }
         }
         
-        /*******************\
-        |* PRIMARY METHODS *|
-        \*******************/
-        
         /**
-         * Tests constructor of the class.
+         * Tests <i>getUri</i> method.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
          * @copyright 2026 All Rights Reserved
@@ -198,37 +328,69 @@
          * 
          * @return void
          */
-        public function testConstructor() : void
+        public function testUriMethod() : void
         {
-            $testValues = [
-                [ null,  null,  null ],
-                [ "",  "",  null ],
-                [ "A", "B", "RMB4AMUMDHODBYNR" ]
-            ];
+            $testValues = [ [
+                "service"    => "Admin Section",
+                "identifier" => "john@doe.com",
+                "secret"     => "RMB4AMUMDHODBYNR",
+                "algorithm"  => null,
+                "length"     => null,
+                "period"     => null,
+                "expected"   => "otpauth://totp/Admin%20Section:john%40doe.com?secret=RMB4AMUMDHODBYNR&algorithm=SHA1&digits=6&period=30"
+            ], [
+                "service"    => "Admin Section",
+                "identifier" => "john@doe.com",
+                "secret"     => "WNMULONLEU3QPXD7",
+                "algorithm"  => Password::HASH_SHA1,
+                "length"     => 6,
+                "period"     => 30,
+                "expected"   => "otpauth://totp/Admin%20Section:john%40doe.com?secret=WNMULONLEU3QPXD7&algorithm=SHA1&digits=6&period=30"
+            ], [
+                "service"    => "Product Management",
+                "identifier" => "jane@doe.com",
+                "secret"     => "5SIMIPKQZVTQUHGY",
+                "algorithm"  => Password::HASH_SHA256,
+                "length"     => 7,
+                "period"     => 45,
+                "expected"   => "otpauth://totp/Product%20Management:jane%40doe.com?secret=5SIMIPKQZVTQUHGY&algorithm=SHA256&digits=7&period=45"
+            ], [
+                "service"    => "A & B - C & D",
+                "identifier" => "aaa@bbb.ddd",
+                "secret"     => "MQPE27ZK5QRT3QSV",
+                "algorithm"  => Password::HASH_SHA512,
+                "length"     => 8,
+                "period"     => 60,
+                "expected"   => "otpauth://totp/A%20%26%20B%20-%20C%20%26%20D:aaa%40bbb.ddd?secret=MQPE27ZK5QRT3QSV&algorithm=SHA512&digits=8&period=60"
+            ] ];
             
             foreach ($testValues as $testValue)
             {
-                $account = new Account(
-                    $testValue[0],
-                    $testValue[1],
-                    $testValue[2]
-                );
+                extract($testValue);
                 
-                $this->assertSame($testValue[0],
-                    $account->getService());
+                $account = new Account();
                 
-                $this->assertSame($testValue[1],
-                    $account->getName());
+                $account->setService($service);
+                $account->setIdentifier($identifier);
+                $account->setSecret($secret);
                 
-                if ($testValue[2] !== null)
+                if ($algorithm !== null)
                 {
-                    $this->assertSame($testValue[2],
-                        $account->getSecret()->getValue());
+                    $account->getPassword()->setAlgorithm($algorithm);
                 }
-                else
+                
+                if ($length !== null)
                 {
-                    $this->assertSame($testValue[2], null);
+                    $account->getPassword()->setLength($length);
                 }
+                
+                if ($period !== null)
+                {
+                    $account->getPassword()->setPeriod($period);
+                }
+                
+                $this->assertEquals($expected,
+                    $account->getUri());
             }
         }
     }

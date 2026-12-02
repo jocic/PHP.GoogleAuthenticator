@@ -32,6 +32,7 @@
     namespace Jocic\GoogleAuthenticator\Interfaces;
     
     use Jocic\GoogleAuthenticator\Secret;
+    use Jocic\GoogleAuthenticator\Password;
     
     /**
      * <i>AccountInterface</i> is used to enforce implementation
@@ -48,15 +49,17 @@
         \***************/
         
         public function getService() : string|null;
-        public function getName() : string|null;
+        public function getIdentifier() : string|null;
         public function getSecret() : Secret|null;
+        public function getPassword() : Password;
+        public function getUri() : string;
         
         /***************\
         |* SET METHODS *|
         \***************/
         
         public function setService(string $service) : self;
-        public function setName(string $name) : self;
+        public function setIdentifier(string $name) : self;
         public function setSecret(Secret $secret) : self;
     }
     

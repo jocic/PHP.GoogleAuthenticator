@@ -56,22 +56,30 @@
         private string|null $service = null;
         
         /**
-         * Name of the account, ex. <i>John Doe</i> or <i>john@doe.com</i>.
+         * Identifier of the account, ex. <i>john@doe.com</i>.
          * 
          * <strong>Note:</strong> This line will be shown in the 2FA apps.
          * 
          * @var    string|null
          * @access private
          */
-        private string|null $name = null;
+        private string|null $identifier = null;
         
         /**
          * Secret of the account, ex. <i>RMB4AMUMDHODBYNR</i>.
          * 
-         * @var    object|null
+         * @var    Secret|null
          * @access private
          */
         private Secret|null $secret = null;
+        
+        /**
+         * Password of the account.
+         * 
+         * @var    Password|null
+         * @access private
+         */
+        private Password|null $password = null;
         
         /*******************\
         |* MAGIC FUNCTIONS *|
@@ -94,23 +102,25 @@
          */
         public function __construct(
             string|null $service = null,
-            string|null $name = null,
-            string|null $secret = null)
+            string|null $identifier = null,
+            Secret|string|null $secret = null)
         {
             if ($service !== null)
             {
                 $this->setService($service);
             }
             
-            if ($name !== null)
+            if ($identifier !== null)
             {
-                $this->setName($name);
+                $this->setIdentifier($identifier);
             }
             
             if ($secret !== null)
             {
                 $this->setSecret($secret);
             }
+            
+            $this->password = new Password();
         }
         
         /***************\
@@ -134,19 +144,19 @@
         }
         
         /**
-         * Returns the account's name.
+         * Returns the account's identifier.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
          * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @return string|null
-         *   Name of the account, ex. <i>john@doe.com</i>, or the value
+         *   Identifier of the account, ex. <i>john@doe.com</i>, or the value
          *   <i>NULL</i> if the account's name wasn't previously set.
          */
-        public function getName() : string|null
+        public function getIdentifier() : string|null
         {
-            return $this->name;
+            return $this->identifier;
         }
         
         /**
@@ -156,13 +166,28 @@
          * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
-         * @return object|null
+         * @return Secret|null
          *   Secret of the account, ex. <i>RMB4AMUMDHODBYNR</i>, or the value
          *   <i>NULL</i> if the account's secret wasn't previously set.
          */
         public function getSecret() : Secret|null
         {
             return $this->secret;
+        }
+        
+        /**
+         * Returns the account's password.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @return Password|null
+         *   Password of the account.
+         */
+        public function getPassword() : Password
+        {
+            return $this->password;
         }
         
         /***************\
@@ -178,7 +203,7 @@
          * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
-         * @param string $serviceName
+         * @param string $service
          *   New account's service name, ex. <i>Hosting ABC</i>.
          * @return object
          *   Reference to the object calling the method - current object.
@@ -191,20 +216,20 @@
         }
         
         /**
-         * Sets the account's name.
+         * Sets the account's identifier.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
          * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
-         * @param string $accountName
-         *   New account's name, ex. <i>John Doe</i> or <i>john@doe.com</i>.
+         * @param string $identifier
+         *   New account's identifier, ex. <i>john@doe.com</i>.
          * @return object
          *   Reference to the object calling the method - current object.
          */
-        public function setName(string $name) : self
+        public function setIdentifier(string $identifier) : self
         {
-            $this->name = $this->normalizeName($name);
+            $this->identifier = $this->normalizeIdentifier($identifier);
             
             return $this;
         }
@@ -216,7 +241,7 @@
          * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
-         * @param mixed $accountSecret
+         * @param mixed $secret
          *   New account's secret, ex. <i>RMB4AMUMDHODBYNR</i>.
          * @return object
          *   Reference to the object calling the method - current object.
@@ -231,6 +256,59 @@
             $this->secret = $secret;
             
             return $this;
+        }
+        
+        /**
+         * Returns the TOTP URI.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @param Account $account
+         *   Account that should be used in the derivation.
+         * @return string
+         *   OTP URI formatted as: <i>otpauth://totp/%s:%s?secret=%s</i>
+         */
+        public function getUri() : string
+        {
+            // Step 1 - Prepare URI Parameters
+            
+            $service = rawurlencode(empty($this->service) ?
+                "Default Service" : $this->service);
+            
+            $identifier = rawurlencode(empty($this->identifier) ?
+                "N/A" : $this->identifier);
+            
+            $secret = rawurlencode(empty($this->secret) ?
+                "" : $this->secret->getValue());
+            
+            switch ($this->password->getAlgorithm())
+            {
+                case Password::HASH_SHA1:
+                    $algorithm = "SHA1";
+                    break;
+                case Password::HASH_SHA256:
+                    $algorithm = "SHA256";
+                    break;
+                case Password::HASH_SHA512:
+                    $algorithm = "SHA512";
+                    break;
+                default:
+                    throw new \Exception("Unsupported algorithm");
+            }
+            
+            $length = intval($this->password->getLength());
+            
+            $period = intval($this->password->getPeriod());
+            
+            // Step 2 - Generate URI
+            
+            $uriPattern = "otpauth://totp/%s:%s?secret=%s" .
+                "&algorithm=%s&digits=%s&period=%s";
+            
+            return sprintf($uriPattern,
+                $service, $identifier, $secret, $algorithm, $length, $period);
         }
         
         /*****************\
@@ -255,18 +333,18 @@
         }
         
         /**
-         * Normalizes the <i>name</i> value.
+         * Normalizes the <i>identifier</i> value.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
          * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
          * @param string $value
-         *   User-provided <i>name</i> value.
+         *   User-provided <i>identifier</i> value.
          * @return string
-         *   Normalized <i>name</i> value.
+         *   Normalized <i>identifier</i> value.
          */
-        protected function normalizeName(string $value) : string
+        protected function normalizeIdentifier(string $value) : string
         {
             return trim($value);
         }
