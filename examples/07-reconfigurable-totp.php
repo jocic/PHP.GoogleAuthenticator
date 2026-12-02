@@ -6,7 +6,8 @@
      * Demonstrates how to generate a QR code for an account using the
      * non-generic (reconfigured) TOTP parameters.
      * 
-     * Note: Even though 
+     * Note: Google Authenticator will always default to the 30-second
+     * refresh period regardless of what you set it to.
      */
     
     require __DIR__ . "/vendor/autoload.php";
