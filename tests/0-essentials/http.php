@@ -108,6 +108,15 @@
             ], [
                 "endpoint" => "https://dummyjson.com/no-products",
                 "params" => []
+            ], [
+                "endpoint" => "www://dummyjson.com/no-products",
+                "params" => []
+            ], [
+                "endpoint" => "ftp://dummyjson.com/no-products",
+                "params" => []
+            ], [
+                "endpoint" => "httpsss://dummyjson.com/no-products",
+                "params" => []
             ] ];
             
             foreach ($invalidValues as $invalidValue)
@@ -120,5 +129,3 @@
             }
         }
     }
-    
-?>

@@ -40,9 +40,9 @@
      */
     class Autoloader extends TestCase
     {
-        /*******************\
-        |* PRIMARY METHODS *|
-        \*******************/
+        /*********************\
+        |* PRIMARY FUNCTIONS *|
+        \*********************/
         
         /**
          * Tests the project's autoloading function.
@@ -96,5 +96,3 @@
             }
         }
     }
-    
-?>

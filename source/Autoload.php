@@ -47,7 +47,7 @@
     {
         // Step 1 - Check If Class Was Defined
         
-        if (class_exists($class_name))
+        if (class_exists($class_name, false))
         {
             return true;
         }
@@ -72,5 +72,3 @@
     // Step 2 - Register Autoload Function
     
     spl_autoload_register("load_google_authenticator_class");
-    
-?>

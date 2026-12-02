@@ -85,55 +85,6 @@
         }
         
         /**
-         * Returns the OTP URI derived from the account-related details.
-         * 
-         * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2026 All Rights Reserved
-         * @version   1.0.0
-         * 
-         * @param Account $account
-         *   Account that should be used in the derivation.
-         * @return string
-         *   OTP URI formatted as: <i>otpauth://totp/%s:%s?secret=%s</i>
-         */
-        public static function getOtpUri(Account $account) : string
-        {
-            // Step 1 - Get URI Parameters
-            
-            $service = $account->getService();
-            $name    = $account->getName();
-            $secret  = $account->getSecret();
-            
-            if (empty($service))
-            {
-                $service = "Default Service";
-            }
-            
-            if (empty($name))
-            {
-                $name = "N/A";
-            }
-            
-            if (empty($secret))
-            {
-                $secret = "";
-            }
-            else
-            {
-                $secret = $secret->getValue();
-            }
-            
-            // Step 2 - Generate URI
-            
-            $service = rawurlencode($service);
-            $name    = rawurlencode($name);
-            $secret  = rawurlencode($secret);
-            
-            return sprintf("otpauth://totp/%s:%s?secret=%s",
-                $service, $name, $secret);
-        }
-        
-        /**
          * Returns the file format extension based on the provided
          * file format code as defined in the <i>Encoder</i> class.
          * 
@@ -189,5 +140,3 @@
             return preg_match("/^#[0-9a-fA-F]{6}$/", trim($color));
         }
     }
-    
-?>

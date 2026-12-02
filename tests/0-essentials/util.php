@@ -61,41 +61,41 @@
          */
         public function testSecret()
         {
-            // Step 1 - Account Object
+            // Step 1 - Account as Parameter
             
             $accountValues = [ [
-                "service" => "A",
-                "name"    => "B",
-                "secret"  => "YPPMQXR6UGWBP3UI"
+                "service"    => "A",
+                "identifier" => "B",
+                "secret"     => "YPPMQXR6UGWBP3UI"
             ], [
-                "service" => "A A",
-                "name"    => "B B",
-                "secret"  => "4DHY74TMEFDB4BQU"
+                "service"    => "A A",
+                "identifier" => "B B",
+                "secret"     => "4DHY74TMEFDB4BQU"
             ], [
-                "service" => "A A A",
-                "name"    => "B B B",
-                "secret"  => "SVMXWX7RN7VO4TCO"
+                "service"    => "A A A",
+                "identifier" => "B B B",
+                "secret"     => "SVMXWX7RN7VO4TCO"
             ], [
-                "service" => "A A A A",
-                "name"    => "B B B B",
-                "secret"  => "GYGXWLXBNMEVHY2S"
+                "service"    => "A A A A",
+                "identifier" => "B B B B",
+                "secret"     => "GYGXWLXBNMEVHY2S"
             ], [
-                "service" => "A A A A A",
-                "name"    => "B B B B B",
-                "secret"  => "45KIQQRDFZEV3A6O"
+                "service"    => "A A A A A",
+                "identifier" => "B B B B B",
+                "secret"     => "45KIQQRDFZEV3A6O"
             ] ];
             
             foreach ($accountValues as $accountValue)
             {
                 extract($accountValue);
                 
-                $account = new Account($service, $name, $secret);
+                $account = new Account($service, $identifier, $secret);
                 
                 $this->assertSame($secret,
                     Util::getSecret($account));
             }
             
-            // Step 2 - Secret Object
+            // Step 2 - Secret & String as Parameter
             
             $secretValues = [ [
                 "value"  => "YPPMQXR6UGWBP3UI"
@@ -118,47 +118,56 @@
                 $this->assertSame($value,
                     Util::getSecret($secret));
             }
-        }
-        
-        /**
-         * Tests <i>getOtpUri</i> method.
-         * 
-         * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2026 All Rights Reserved
-         * @version   1.0.0
-         * 
-         * @return void
-         */
-        public function testOtpUri()
-        {
-            $testValues = [ [
-                "uri" => "otpauth://totp/A:B?secret=YPPMQXR6UGWBP3UI",
-                "details" => [
-                    "service" => "A",
-                    "name"    => "B",
-                    "secret"  => "YPPMQXR6UGWBP3UI"
-                ]
+            
+            // Step 3 - String as Parameter
+            
+            $stringValues = [ [
+                "value"  => "YPPMQXR6UGWBP3UI"
             ], [
-                "uri" => "otpauth://totp/A%20A:B%20B?secret=YPPMQXR6UGWBP3UI",
-                "details" => [
-                    "service" => "A A",
-                    "name"    => "B B",
-                    "secret"  => "YPPMQXR6UGWBP3UI"
-                ]
+                "value"  => "YPPMQXR6UGWBP3UI"
+            ], [
+                "value"  => "YPPMQXR6UGWBP3UI"
+            ], [
+                "value"  => "YPPMQXR6UGWBP3UI"
+            ], [
+                "value"  => "YPPMQXR6UGWBP3UI"
             ] ];
             
-            foreach ($testValues as $testValue)
+            foreach ($stringValues as $stringValue)
             {
-                extract($testValue);
+                extract($stringValue);
                 
-                $account = new Account(
-                    $details['service'],
-                    $details['name'],
-                    $details['secret']
-                );
+                $this->assertSame($value,
+                    Util::getSecret($value));
+            }
+            
+            // Step 4 - Invalid Parameters
+            
+            $invalidValues = [ [
+                "value"  => 1
+            ], [
+                "value"  => []
+            ], [
+                "value"  => new stdClass()
+            ], [
+                "value"  => null
+            ] ];
+            
+            foreach ($invalidValues as $invalidValue)
+            {
+                extract($invalidValue);
                 
-                $this->assertSame($uri,
-                    Util::getOtpUri($account));
+                try
+                {
+                    $secret = Util::getSecret($value);
+                    
+                    $this->fail("Exception should've been thrown!");
+                }
+                catch (\Exception $e)
+                {
+                    $this->assertTrue(
+                        strlen($e->getMessage()) > 0);
+                }
             }
         }
         
@@ -299,5 +308,3 @@
             }
         }
     }
-    
-?>
