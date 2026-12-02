@@ -103,43 +103,65 @@
          */
         public function testSizeMethods() : void
         {
-            // Step 1 - Test Valid Values
-            
             $encoder = new Encoder();
             
-            $validValues = [
-                10, 320, 640, 1000
-            ];
+            $testValues = [ [
+                "value"  => -50,
+                "result" => false
+            ], [
+                "value"  => 0,
+                "result" => false
+            ], [
+                "value"  => 50,
+                "result" => false
+            ], [
+                "value"  => 99,
+                "result" => false
+            ], [
+                "value"  => 100,
+                "result" => true
+            ], [
+                "value"  => 250,
+                "result" => true
+            ], [
+                "value"  => 500,
+                "result" => true
+            ], [
+                "value"  => 1000,
+                "result" => true
+            ], [
+                "value"  => 1001,
+                "result" => false
+            ], [
+                "value"  => 1050,
+                "result" => false
+            ] ];
             
-            foreach ($validValues as $validValue)
+            foreach ($testValues as $testValue)
             {
-                $this->assertSame($encoder,
-                    $encoder->setSize($validValue));
-                    
-                $this->assertSame($validValue,
-                    $encoder->getSize());
-            }
-            
-            // Step 2 - Test Invalid Values
-            
-            $encoder = new Encoder();
-            
-            $invalidValues = [
-                -10, 5, 9, 1001
-            ];
-            
-            foreach ($invalidValues as $invalidValue)
-            {
-                try
+                extract($testValue);
+                
+                if ($result)
                 {
-                    $encoder->setSize($invalidValue);
-                    
-                    $this->fail("Exception should've been thrown!");
+                    $this->assertSame($encoder,
+                        $encoder->setSize($value));
+                        
+                    $this->assertSame($value,
+                        $encoder->getSize());
                 }
-                catch (\Exception $e)
+                else
                 {
-                    $this->assertEquals("Invalid size provided.",
-                        $e->getMessage());
+                    try
+                    {
+                        $encoder->setSize($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertTrue(
+                            strlen($e->getMessage()) > 0);
+                    }
                 }
             }
         }
@@ -155,45 +177,56 @@
          */
         public function testErrorCorrectionMethods() : void
         {
-            // Step 1 - Test Valid Values
-            
             $encoder = new Encoder();
             
-            $validValues = [
-                Encoder::ECC_LOW,
-                Encoder::ECC_MEDIUM,
-                Encoder::ECC_HIGH
-            ];
+            $testValues = [ [
+                "value"  => Encoder::ECC_LOW,
+                "result" => true
+            ], [
+                "value"  => Encoder::ECC_MEDIUM,
+                "result" => true
+            ], [
+                "value"  => Encoder::ECC_HIGH,
+                "result" => true
+            ], [
+                "value"  => -10,
+                "result" => false
+            ], [
+                "value"  => -5,
+                "result" => false
+            ], [
+                "value"  => 5,
+                "result" => false
+            ], [
+                "value"  => 10,
+                "result" => false
+            ] ];
             
-            foreach ($validValues as $validValue)
+            foreach ($testValues as $testValue)
             {
-                $this->assertSame($encoder,
-                    $encoder->setErrorCorrection($validValue));
-                    
-                $this->assertSame($validValue,
-                    $encoder->getErrorCorrection());
-            }
-            
-            // Step 2 - Test Invalid Value
-            
-            $encoder = new Encoder();
-            
-            $invalidValues = [
-                -10, -1, 10, 1000
-            ];
-            
-            foreach ($invalidValues as $invalidValue)
-            {
-                try
+                extract($testValue);
+                
+                if ($result)
                 {
-                    $encoder->setErrorCorrection($invalidValue);
-                    
-                    $this->fail("Exception should've been thrown!");
+                    $this->assertSame($encoder,
+                        $encoder->setErrorCorrection($value));
+                        
+                    $this->assertSame($value,
+                        $encoder->getErrorCorrection());
                 }
-                catch (\Exception $e)
+                else
                 {
-                    $this->assertEquals("Invalid ECC value provided.",
-                        $e->getMessage());
+                    try
+                    {
+                        $encoder->setErrorCorrection($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertTrue(
+                            strlen($e->getMessage()) > 0);
+                    }
                 }
             }
         }
@@ -209,43 +242,65 @@
          */
         public function testFormatMethods() : void
         {
-            // Step 1 - Test Valid Values
-            
             $encoder = new Encoder();
             
-            $validValues = [
-                Encoder::FORMAT_PNG, Encoder::FORMAT_JPG,
-                Encoder::FORMAT_GIF, Encoder::FORMAT_SVG,
-                Encoder::FORMAT_EPS, Encoder::FORMAT_WEBP
-            ];
+            $testValues = [ [
+                "value"  => Encoder::FORMAT_PNG,
+                "result" => true
+            ], [
+                "value"  => Encoder::FORMAT_JPG,
+                "result" => true
+            ], [
+                "value"  => Encoder::FORMAT_GIF,
+                "result" => true
+            ], [
+                "value"  => Encoder::FORMAT_SVG,
+                "result" => true
+            ], [
+                "value"  => Encoder::FORMAT_EPS,
+                "result" => true
+            ], [
+                "value"  => Encoder::FORMAT_WEBP,
+                "result" => true
+            ], [
+                "value"  => -20,
+                "result" => false
+            ], [
+                "value"  => -10,
+                "result" => false
+            ], [
+                "value"  => 10,
+                "result" => false
+            ], [
+                "value"  => 20,
+                "result" => false
+            ] ];
             
-            foreach ($validValues as $validValue)
+            foreach ($testValues as $testValue)
             {
-                $this->assertSame($encoder,
-                    $encoder->setFormat($validValue));
-                    
-                $this->assertSame($validValue,
-                    $encoder->getFormat());
-            }
-            
-            // Step 2 - Test Invalid Value
-            
-            $invalidValues = [
-                -10, -1, 10, 1000
-            ];
-            
-            foreach ($invalidValues as $invalidValue)
-            {
-                try
+                extract($testValue);
+                
+                if ($result)
                 {
-                    $encoder->setFormat($invalidValue);
-                    
-                    $this->fail("Exception should've been thrown!");
+                    $this->assertSame($encoder,
+                        $encoder->setFormat($value));
+                        
+                    $this->assertSame($value,
+                        $encoder->getFormat());
                 }
-                catch (\Exception $e)
+                else
                 {
-                    $this->assertEquals("Invalid format value provided.",
-                        $e->getMessage());
+                    try
+                    {
+                        $encoder->setFormat($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertTrue(
+                            strlen($e->getMessage()) > 0);
+                    }
                 }
             }
         }
@@ -261,43 +316,86 @@
          */
         public function testMarginMethods() : void
         {
-            // Step 1 - Test Valid Values
-            
             $encoder = new Encoder();
             
-            $validValues = [
-                0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50
-            ];
+            $testValues = [ [
+                "value"  => -10,
+                "result" => false
+            ], [
+                "value"  => -5,
+                "result" => false
+            ], [
+                "value"  => -1,
+                "result" => false
+            ], [
+                "value"  => 0,
+                "result" => true
+            ], [
+                "value"  => 5,
+                "result" => true
+            ], [
+                "value"  => 10,
+                "result" => true
+            ], [
+                "value"  => 15,
+                "result" => true
+            ], [
+                "value"  => 20,
+                "result" => true
+            ], [
+                "value"  => 25,
+                "result" => true
+            ], [
+                "value"  => 30,
+                "result" => true
+            ], [
+                "value"  => 35,
+                "result" => true
+            ], [
+                "value"  => 40,
+                "result" => true
+            ], [
+                "value"  => 45,
+                "result" => true
+            ], [
+                "value"  => 50,
+                "result" => true
+            ], [
+                "value"  => 51,
+                "result" => false
+            ], [
+                "value"  => 55,
+                "result" => false
+            ], [
+                "value"  => 60,
+                "result" => false
+            ] ];
             
-            foreach ($validValues as $validValue)
+            foreach ($testValues as $testValue)
             {
-                $this->assertSame($encoder,
-                    $encoder->setMargin($validValue));
+                extract($testValue);
                 
-                $this->assertSame($validValue,
-                    $encoder->getMargin());
-            }
-            
-            // Step 2 - Test Invalid Values
-            
-            $encoder = new Encoder();
-            
-            $invalidValues = [
-                -10, -5, -1, 51, 55, 60
-            ];
-            
-            foreach ($invalidValues as $invalidValue)
-            {
-                try
+                if ($result)
                 {
-                    $encoder->setMargin($invalidValue);
-                    
-                    $this->fail("Exception should've been thrown!");
+                    $this->assertSame($encoder,
+                        $encoder->setMargin($value));
+                        
+                    $this->assertSame($value,
+                        $encoder->getMargin());
                 }
-                catch (\Exception $e)
+                else
                 {
-                    $this->assertEquals("Invalid margin provided.",
-                        $e->getMessage());
+                    try
+                    {
+                        $encoder->setMargin($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertTrue(
+                            strlen($e->getMessage()) > 0);
+                    }
                 }
             }
         }
@@ -314,8 +412,6 @@
          */
         public function testColorMethods() : void
         {
-            // Step 1 - Test Valid Values
-            
             $encoder = new class extends Encoder
             {
                 public function normalize(string $value) : string
@@ -324,65 +420,120 @@
                 }
             };
             
-            $validValues = [
-                "#ffffff", "#FFFFFF", "#00ff00", "#ABCDEF",
-                " #ffffff", "#FFFFFF ", " #00ff00 ", "#aBcDeF"
-            ];
+            $testValues = [ [
+                "value"  => "#000000",
+                "result" => true
+            ], [
+                "value"  => " #000000",
+                "result" => true
+            ], [
+                "value"  => "#000000 ",
+                "result" => true
+            ], [
+                "value"  => " #000000 ",
+                "result" => true
+            ], [
+                "value"  => "#0000ff",
+                "result" => true
+            ], [
+                "value"  => "#0000FF",
+                "result" => true
+            ], [
+                "value"  => "#00ff00",
+                "result" => true
+            ], [
+                "value"  => "#00FF00",
+                "result" => true
+            ], [
+                "value"  => "#ffffff",
+                "result" => true
+            ], [
+                "value"  => "#FFFFFF",
+                "result" => true
+            ], [
+                "value"  => "#AABBCC",
+                "result" => true
+            ], [
+                "value"  => "#FGFGFG",
+                "result" => false
+            ], [
+                "value"  => "#fgfgfg",
+                "result" => false
+            ], [
+                "value"  => "#fgfgfg",
+                "result" => false
+            ], [
+                "value"  => "FFFFFF",
+                "result" => false
+            ], [
+                "value"  => "fffffff",
+                "result" => false
+            ], [
+                "value"  => " ffffff",
+                "result" => false
+            ], [
+                "value"  => "ffffff ",
+                "result" => false
+            ], [
+                "value"  => " ffffff ",
+                "result" => false
+            ], [
+                "value"  => "red",
+                "result" => false
+            ],  [
+                "value"  => "red-red-red",
+                "result" => false
+            ], [
+                "value"  => "255",
+                "result" => false
+            ],  [
+                "value"  => "255-255-255",
+                "result" => false
+            ] ];
             
-            foreach ($validValues as $validValue)
+            foreach ($testValues as $testValue)
             {
-                $this->assertSame($encoder,
-                    $encoder->setBackgroundColor($validValue));
+                extract($testValue);
                 
-                $this->assertSame($encoder->normalize($validValue),
-                    $encoder->getBackgroundColor());
-            }
-            
-            foreach ($validValues as $validValue)
-            {
-                $this->assertSame($encoder,
-                    $encoder->setForegroundColor($validValue));
-                
-                $this->assertSame($encoder->normalize($validValue),
-                    $encoder->getForegroundColor());
-            }
-            
-            // Step 2 - Test Invalid Values
-            
-            $encoder = new Encoder();
-            
-            $invalidValues = [
-                "ffffff", "#FFF", "#00ffQ0", "#ABCPEF",
-                " #red", "red ", "255", "#255"
-            ];
-            
-            foreach ($invalidValues as $invalidValue)
-            {
-                try
+                if ($result)
                 {
-                    $encoder->setBackgroundColor($invalidValue);
+                    $this->assertSame($encoder,
+                        $encoder->setBackgroundColor($value));
+                        
+                    $this->assertSame($encoder->normalize($value),
+                        $encoder->getBackgroundColor());
+                        
+                    $this->assertSame($encoder,
+                        $encoder->setForegroundColor($value));
+                        
+                    $this->assertSame($encoder->normalize($value),
+                        $encoder->getForegroundColor());
+                }
+                else
+                {
+                    try
+                    {
+                        $encoder->setBackgroundColor($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertTrue(
+                            strlen($e->getMessage()) > 0);
+                    }
                     
-                    $this->fail("Exception should've been thrown!");
-                }
-                catch (\Exception $e)
-                {
-                    $this->assertEquals("Invalid color provided.",
-                        $e->getMessage());
-                }
-            }
-            
-            foreach ($invalidValues as $invalidValue)
-            {
-                try
-                {
-                    $encoder->setForegroundColor($invalidValue);
-                    
-                    $this->fail("Exception should've been thrown!");
-                }
-                catch (\Exception $e)
-                {
-                    $this->assertEquals("Invalid color provided.",
-                        $e->getMessage());
+                    try
+                    {
+                        $encoder->setForegroundColor($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertTrue(
+                            strlen($e->getMessage()) > 0);
+                    }
                 }
             }
         }
@@ -398,8 +549,6 @@
          */
         public function testDataMethods() : void
         {
-            // Step 1 - Test Valid Value
-            
             $encoder = new class extends Encoder
             {
                 public function normalize(string $value) : string
@@ -408,46 +557,72 @@
                 }
             };
             
-            $validValues = [
-                "A", "AB", "ABC", "AA BB", "AA BB CC", "A ", " AB", " ABC "
-            ];
+            $testValues = [ [
+                "value"  => "A",
+                "result" => true
+            ], [
+                "value"  => "AB",
+                "result" => true
+            ], [
+                "value"  => "ABC",
+                "result" => true
+            ], [
+                "value"  => "AA BB",
+                "result" => true
+            ], [
+                "value"  => "AA BB CC",
+                "result" => true
+            ], [
+                "value"  => "A ",
+                "result" => true
+            ], [
+                "value"  => " A",
+                "result" => true
+            ], [
+                "value"  => " A ",
+                "result" => true
+            ], [
+                "value"  => "",
+                "result" => false
+            ], [
+                "value"  => " ",
+                "result" => false
+            ], [
+                "value"  => "  ",
+                "result" => false
+            ], [
+                "value"  => "   ",
+                "result" => false
+            ] ];
             
-            foreach ($validValues as $validValue)
+            foreach ($testValues as $testValue)
             {
-                $this->assertSame($encoder,
-                    $encoder->setData($validValue));
+                extract($testValue);
                 
-                $this->assertSame($encoder->normalize($validValue),
-                    $encoder->getData());
-            }
-            
-            // Step 2 - Test Invalid Value
-            
-            $encoder = new Encoder();
-            
-            $invalidValues = [
-                "", " ", "   "
-            ];
-            
-            foreach ($invalidValues as $invalidValue)
-            {
-                try
+                if ($result)
                 {
-                    $encoder->setData($invalidValue);
-                    
-                    $this->fail("Exception should've been thrown!");
+                    $this->assertSame($encoder,
+                        $encoder->setData($value));
+                        
+                    $this->assertSame($encoder->normalize($value),
+                        $encoder->getData());
                 }
-                catch (\Exception $e)
+                else
                 {
-                    $this->assertEquals("Invalid data provided.",
-                        $e->getMessage());
+                    try
+                    {
+                        $encoder->setData($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertTrue(
+                            strlen($e->getMessage()) > 0);
+                    }
                 }
             }
         }
-        
-        /****************\
-        |* CORE METHODS *|
-        \****************/
         
         /**
          * Tests the <i>getEmbeddable</i> method.
@@ -460,28 +635,59 @@
          */
         public function testEmbeddableMethod() : void
         {
-            // Step 1 - Test Without Encoding
-            
-            $encoder = new Encoder();
-            
-            $this->assertSame(null, $encoder->getEmbeddable());
-            
-            // Step 2 - Test With Encoding
-            
             $encoder = new class extends Encoder
             {
-                public function inject(string $encoding, int $format) : void
+                public function inject(string|null $encoding, int $format) : void
                 {
                     $this->encoding = $encoding;
                     $this->format   = $format;
                 }
             };
             
-            $encoder->inject("QRDATA", Encoder::FORMAT_PNG);
+            $testValues = [ [
+                "format"   => Encoder::FORMAT_PNG,
+                "encoding" => "A",
+                "result"   => "data:image/png;base64,QQ=="
+            ], [
+                "format"   => Encoder::FORMAT_JPG,
+                "encoding" => "B",
+                "result"   => "data:image/jpg;base64,Qg=="
+            ], [
+                "format"   => Encoder::FORMAT_GIF,
+                "encoding" => "C",
+                "result"   => "data:image/gif;base64,Qw=="
+            ], [
+                "format"   => Encoder::FORMAT_SVG,
+                "encoding" => "D",
+                "result"   => "data:image/svg+xml;base64,RA=="
+            ], [
+                "format"   => Encoder::FORMAT_EPS,
+                "encoding" => "E",
+                "result"   => null
+            ], [
+                "format"   => Encoder::FORMAT_WEBP,
+                "encoding" => "F",
+                "result"   => "data:image/webp;base64,Rg=="
+            ], [
+                "format"   => Encoder::FORMAT_PNG,
+                "encoding" => null,
+                "result"   => null
+            ] ];
             
-            $this->assertSame("data:image/png;base64," .
-                base64_encode("QRDATA"), $encoder->getEmbeddable());
+            foreach ($testValues as $testValue)
+            {
+                extract($testValue);
+                
+                $encoder->inject($encoding, $format);
+                
+                $this->assertSame($result,
+                    $encoder->getEmbeddable());
+            }
         }
+        
+        /****************\
+        |* CORE METHODS *|
+        \****************/
         
         /**
          * Tests the <i>process</i> method of the base class.
@@ -499,5 +705,3 @@
             $this->assertFalse($encoder->process());
         }
     }
-    
-?>

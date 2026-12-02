@@ -349,5 +349,3 @@
             return trim($value);
         }
     }
-    
-?>

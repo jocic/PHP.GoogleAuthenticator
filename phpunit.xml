@@ -8,9 +8,9 @@
             <file>tests/0-essentials/http.php</file>
         </testsuite>
         <testsuite name="library">
-            <!--<file>tests/1-library/account.php</file>
+            <file>tests/1-library/account.php</file>
             <file>tests/1-library/encoder.php</file>
-            <file>tests/1-library/secret.php</file>
+            <!--<file>tests/1-library/secret.php</file>
             <file>tests/1-library/validator.php</file>
             <file>tests/1-library/qr.php</file>-->
         </testsuite>

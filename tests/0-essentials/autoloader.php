@@ -58,7 +58,13 @@
             $testValues = [ [
                 "class"  => "\Jocic\GoogleAuthenticator\Account",
                 "exists" => true
-            ],  [
+            ], [
+                "class"  => "\Jocic\GoogleAuthenticator\Account",
+                "exists" => true
+            ], [
+                "class"  => "\Jocic\GoogleAuthenticator\Account",
+                "exists" => true
+            ], [
                 "class"  => "\Jocic\GoogleAuthenticator\Secret",
                 "exists" => true
             ], [

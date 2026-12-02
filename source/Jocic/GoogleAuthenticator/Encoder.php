@@ -386,7 +386,7 @@
          */
         public function setSize(int $size) : self
         {
-            if ($size < 10 || $size > 1000)
+            if ($size < 100 || $size > 1000)
             {
                 throw new \Exception("Invalid size provided.");
             }
@@ -613,5 +613,3 @@
             return trim($value);
         }
     }
-    
-?>
