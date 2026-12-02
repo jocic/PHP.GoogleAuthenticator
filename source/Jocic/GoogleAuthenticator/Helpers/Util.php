@@ -72,6 +72,10 @@
             {
                 $secret = $entity->getValue();
             }
+            else if (is_string($entity))
+            {
+                $secret = $entity;
+            }
             else
             {
                 throw new \Exception("Secret couldn't be extracted.");
