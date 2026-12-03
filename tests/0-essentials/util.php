@@ -32,6 +32,7 @@
     use PHPUnit\Framework\TestCase;
     
     use Jocic\GoogleAuthenticator\Account;
+    use Jocic\GoogleAuthenticator\Password;
     use Jocic\GoogleAuthenticator\Secret;
     use Jocic\GoogleAuthenticator\Encoder;
     use Jocic\GoogleAuthenticator\Helpers\Util;
@@ -95,7 +96,33 @@
                     Util::getSecret($account));
             }
             
-            // Step 2 - Secret & String as Parameter
+            // Step 2 - Password as Parameter
+            
+            $passwordValues = [ [
+                "value"  => "YPPMQXR6UGWBP3UI"
+            ], [
+                "value"  => "YPPMQXR6UGWBP3UI"
+            ], [
+                "value"  => "YPPMQXR6UGWBP3UI"
+            ], [
+                "value"  => "YPPMQXR6UGWBP3UI"
+            ], [
+                "value"  => "YPPMQXR6UGWBP3UI"
+            ] ];
+            
+            foreach ($passwordValues as $passwordValue)
+            {
+                extract($passwordValue);
+                
+                $password = new Password();
+                
+                $password->setSecret($value);
+                
+                $this->assertSame($value,
+                    Util::getSecret($password));
+            }
+            
+            // Step 3 - Secret & String as Parameter
             
             $secretValues = [ [
                 "value"  => "YPPMQXR6UGWBP3UI"
@@ -119,7 +146,7 @@
                     Util::getSecret($secret));
             }
             
-            // Step 3 - String as Parameter
+            // Step 4 - String as Parameter
             
             $stringValues = [ [
                 "value"  => "YPPMQXR6UGWBP3UI"
@@ -141,7 +168,7 @@
                     Util::getSecret($value));
             }
             
-            // Step 4 - Invalid Parameters
+            // Step 5 - Invalid Parameters
             
             $invalidValues = [ [
                 "value"  => 1

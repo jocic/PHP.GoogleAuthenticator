@@ -33,6 +33,7 @@
     
     use Jocic\GoogleAuthenticator\Account;
     use Jocic\GoogleAuthenticator\Secret;
+    use Jocic\GoogleAuthenticator\Password;
     use Jocic\GoogleAuthenticator\Encoder;
     
     /**
@@ -66,7 +67,11 @@
             
             if ($entity instanceof Account)
             {
-                $secret = $entity->getSecret()->getValue();
+                $secret = self::getSecret($entity->getPassword());
+            }
+            else if ($entity instanceof Password)
+            {
+                $secret = self::getSecret($entity->getSecret());
             }
             else if ($entity instanceof Secret)
             {
