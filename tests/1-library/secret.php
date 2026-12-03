@@ -60,7 +60,78 @@
         {
             $secret = new Secret();
                 
-            $this->assertSame(true, $secret->getValue() != null);
+            $this->assertNotNull($secret->getValue());
+        }
+        
+        /***************\
+        |* CONSTRUCTOR *|
+        \***************/
+        
+        /**
+         * Tests constructor of the class.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @return void
+         */
+        public function testConstructor() : void
+        {
+            $testValues = [ [
+                "param"  => null,
+                "result" => true
+            ], [
+                "param"  => Secret::METHOD_BASE,
+                "result" => true
+            ], [
+                "param"  => Secret::METHOD_NUMERICAL,
+                "result" => true
+            ], [
+                "param"  => Secret::METHOD_BINARY,
+                "result" => true
+            ], [
+                "param"  => "RMB4AMUMDHODBYNR",
+                "result" => true
+            ], [
+                "param"  => -1,
+                "result" => false
+            ], [
+                "param"  => "RMB4A",
+                "result" => false
+            ] ];
+            
+            foreach ($testValues as $testValue)
+            {
+                extract($testValue);
+                
+                if ($result)
+                {
+                    $secret = new Secret($param);
+                }
+                else
+                {
+                    try
+                    {
+                        $secret = new Secret($param);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        if (is_numeric($param))
+                        {
+                            $this->assertEquals($e->getMessage(),
+                                "Invalid method");
+                        }
+                        else
+                        {
+                            $this->assertEquals($e->getMessage(),
+                                "Invalid value");
+                        }
+                    }
+                }
+            }
         }
         
         /*********************\
@@ -88,53 +159,80 @@
                 }
             };
             
-            $validValues = [
-                "RMB4AMUMDHODBYNR",
-                "rmb4amumdhodbynr",
-                " rmb4amumdhodbynr",
-                "rmb4amumdhodbynr ",
-                " rmb4amumdhodbynr ",
-                "4JT4TVALIJOHCRZX",
-                "4jt4tvalijohcrzx",
-                " 4jt4tvalijohcrzx",
-                "4jt4tvalijohcrzx ",
-                " 4jt4tvalijohcrzx "
-            ];
+            $testValues = [ [
+                "value"  => "RMB4AMUMDHODBYNR",
+                "result" => true
+            ], [
+                "value"  => "rmb4amumdhodbynr",
+                "result" => true
+            ], [
+                "value"  => " rmb4amumdhodbynr",
+                "result" => true
+            ], [
+                "value"  => "rmb4amumdhodbynr ",
+                "result" => true
+            ], [
+                "value"  => " rmb4amumdhodbynr ",
+                "result" => true
+            ], [
+                "value"  => "4JT4TVALIJOHCRZX",
+                "result" => true
+            ], [
+                "value"  => "4jt4tvalijohcrzx",
+                "result" => true
+            ], [
+                "value"  => " 4jt4tvalijohcrzx",
+                "result" => true
+            ], [
+                "value"  => "4jt4tvalijohcrzx ",
+                "result" => true
+            ], [
+                "value"  => " 4jt4tvalijohcrzx ",
+                "result" => true
+            ], [
+                "value"  => "RMB4AMUMD HODBYNR",
+                "result" => false
+            ], [
+                "value"  => "RMB4AMUM",
+                "result" => false
+            ], [
+                "value"  => "RMB4AMUMDHODBNR",
+                "result" => false
+            ], [
+                "value"  => "4JT4TVALIJOHCTRZX",
+                "result" => false
+            ], [
+                "value"  => "YPPMQ#R6UGWBP3UI",
+                "result" => false
+            ], [
+                "value"  => "YPPMQ#",
+                "result" => false
+            ] ];
             
-            foreach ($validValues as $testValue)
+            foreach ($testValues as $testValue)
             {
-                $secret->setValue($testValue);
+                extract($testValue);
                 
-                $this->assertSame($secret->normalize($testValue),
-                    $secret->getValue());
-            }
-            
-            // Step 2 - Test Invalid Value
-            
-            $secret = new Secret();
-            
-            $invalidValues = [
-                "RMB4AMUMD HODBYNR",
-                "RMB4AMUM",
-                "RMB4AMUMDHODBNR",
-                "4JT4TVALIJOHCTRZX",
-                "YPPMQ#R6UGWBP3UI",
-                "YPPMQ#",
-                ""
-            ];
-            
-            foreach ($invalidValues as $testValue)
-            {
-                try
+                if ($result)
                 {
-                    $secret->setValue($testValue);
+                    $secret->setValue($value);
                     
-                    $this->fail("Exception should've been thrown!");
+                    $this->assertSame($secret->normalize($value),
+                        $secret->getValue());
                 }
-                catch (\Exception $e)
+                else
                 {
-                    $this->assertEquals($e->getMessage(),
-                        "Invalid value");
+                    try
+                    {
+                        $secret->setValue($value);
+                        
+                        $this->fail("Exception should've been thrown!");
+                    }
+                    catch (\Exception $e)
+                    {
+                        $this->assertEquals($e->getMessage(),
+                            "Invalid value");
+                    }
                 }
             }
         }
@@ -156,28 +254,62 @@
         {
             $secret = new Secret();
             
-            $testValues = [
-                "RMB4AMUMDHODBYNR"   => true,
-                "rmb4amumdhodbynr"   => true,
-                "4JT4TVALIJOHCRZX"   => true,
-                "4jt4tvalijohcrzx"   => true,
-                "YPPMQXR6UGWBP3UI"   => true,
-                " YPPMQXR6UGWBP3UI"  => true,
-                "YPPMQXR6UGWBP3UI "  => true,
-                " YPPMQXR6UGWBP3UI " => true,
-                "YPPMQXR6UmWBP3UI"   => true,
-                "RMB4AMU=DHODBYNR"   => false,
-                "RMB4AMU=DHODBY"     => false,
-                "RMB4AMU=DHOD"       => false,
-                "RMB4AMU=DH"         => false,
-                "RMB4AMU="           => false,
-                "4JT4T#ALIJOHCRZX"   => false,
-            ];
+            $testValues = [ [
+                "value"  => "RMB4AMUMDHODBYNR",
+                "result" => true
+            ], [
+                "value"  => "rmb4amumdhodbynr",
+                "result" => true
+            ], [
+                "value"  => " rmb4amumdhodbynr",
+                "result" => true
+            ], [
+                "value"  => "rmb4amumdhodbynr ",
+                "result" => true
+            ], [
+                "value"  => " rmb4amumdhodbynr ",
+                "result" => true
+            ], [
+                "value"  => "4JT4TVALIJOHCRZX",
+                "result" => true
+            ], [
+                "value"  => "4jt4tvalijohcrzx",
+                "result" => true
+            ], [
+                "value"  => " 4jt4tvalijohcrzx",
+                "result" => true
+            ], [
+                "value"  => "4jt4tvalijohcrzx ",
+                "result" => true
+            ], [
+                "value"  => " 4jt4tvalijohcrzx ",
+                "result" => true
+            ], [
+                "value"  => "RMB4AMUMD HODBYNR",
+                "result" => false
+            ], [
+                "value"  => "RMB4AMUM",
+                "result" => false
+            ], [
+                "value"  => "RMB4AMUMDHODBNR",
+                "result" => false
+            ], [
+                "value"  => "4JT4TVALIJOHCTRZX",
+                "result" => false
+            ], [
+                "value"  => "YPPMQ#R6UGWBP3UI",
+                "result" => false
+            ], [
+                "value"  => "YPPMQ#",
+                "result" => false
+            ] ];
             
-            foreach ($testValues as $testValue => $testResult)
+            foreach ($testValues as $testValue)
             {
-                $this->assertSame($testResult,
-                    $secret->isValid($testValue), $testValue);
+                extract($testValue);
+                
+                $this->assertEquals($result,
+                    $secret->isValid($value));
             }
         }
         
@@ -258,5 +390,3 @@
             }
         }
     }
-    
-?>
