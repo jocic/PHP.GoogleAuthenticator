@@ -386,5 +386,3 @@
             return $this->encoder->encode($value);
         }
     }
-    
-?>

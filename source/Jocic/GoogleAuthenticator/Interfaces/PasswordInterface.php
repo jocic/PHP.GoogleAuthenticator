@@ -63,5 +63,3 @@
         
         public function generate(string $secret, int $offset) : string;
     }
-    
-?>

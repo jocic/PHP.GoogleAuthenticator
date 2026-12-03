@@ -67,5 +67,3 @@
         
         public function generate(Account $account) : bool;
     }
-    
-?>

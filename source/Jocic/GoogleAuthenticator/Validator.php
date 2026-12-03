@@ -199,5 +199,3 @@
             return $this->calculateTimeCode($timePassword);
         }
     }
-    
-?>

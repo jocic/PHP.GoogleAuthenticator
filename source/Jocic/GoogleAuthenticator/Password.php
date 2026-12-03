@@ -366,5 +366,3 @@
             return $timeCode;
         }
     }
-    
-?>

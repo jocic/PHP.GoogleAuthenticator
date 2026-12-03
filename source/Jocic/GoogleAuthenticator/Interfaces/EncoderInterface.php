@@ -73,5 +73,3 @@
         
         public function process() : bool;
     }
-    
-?>

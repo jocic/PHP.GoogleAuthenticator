@@ -62,5 +62,3 @@
         public function setIdentifier(string $name) : self;
         public function setSecret(Secret $secret) : self;
     }
-    
-?>

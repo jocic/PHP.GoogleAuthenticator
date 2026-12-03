@@ -65,5 +65,3 @@
         
         public function isValid(string $secret) : bool;
     }
-    
-?>

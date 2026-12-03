@@ -47,5 +47,3 @@
         
         public function isValid(string $code, mixed $entity) : bool;
     }
-    
-?>
