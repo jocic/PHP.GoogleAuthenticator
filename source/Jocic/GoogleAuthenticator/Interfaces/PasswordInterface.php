@@ -31,6 +31,8 @@
     
     namespace Jocic\GoogleAuthenticator\Interfaces;
     
+    use Jocic\GoogleAuthenticator\Secret;
+    
     /**
      * <i>PasswordInterface</i> is used to enforce implementation
      * of core methods of the class <i>Password</i>.
@@ -45,6 +47,7 @@
         |* GET METHODS *|
         \***************/
         
+        public function getSecret() : Secret;
         public function getAlgorithm() : int;
         public function getLength() : int;
         public function getPeriod() : int;
@@ -53,6 +56,7 @@
         |* SET METHODS *|
         \***************/
         
+        public function setSecret(Secret|string $secret) : self;
         public function setAlgorithm(int $hash) : self;
         public function setLength(int $length) : self;
         public function setPeriod(int $period) : self;
@@ -61,5 +65,5 @@
         |* CORE METHODS *|
         \****************/
         
-        public function generate(string $secret, int $offset) : string;
+        public function generate(int $offset, int $time) : string;
     }

@@ -68,9 +68,6 @@
             $this->assertSame(null,
                 $account->getIdentifier());
             
-            $this->assertSame(null,
-                $account->getSecret());
-            
             $this->assertNotNull(
                 $account->getPassword());
         }
@@ -139,17 +136,17 @@
                 if ($secret instanceof Secret)
                 {
                     $this->assertSame($secret->getValue(),
-                        $account->getSecret()->getValue());
+                        $account->getPassword()->getSecret()->getValue());
                 }
                 else if (is_string($secret))
                 {
                     $this->assertSame($secret,
-                        $account->getSecret()->getValue());
+                        $account->getPassword()->getSecret()->getValue());
                 }
                 else
                 {
-                    $this->assertSame(null,
-                        $account->getSecret());
+                    $this->assertNotNull(
+                        $account->getPassword()->getSecret());
                 }
             }
         }
@@ -251,75 +248,6 @@
         }
         
         /**
-         * Tests <i>setSecret</i> & <i>getSecret</i> methods.
-         * 
-         * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2026 All Rights Reserved
-         * @version   1.0.0
-         * 
-         * @return void
-         */
-        public function testSecretMethods() : void
-        {
-            $account = new Account();
-            
-            $testValues = [ [
-                "value" => "3ALNHKER6VP7XK67",
-                "valid" => true
-            ], [
-                "value" => "PZUL4EXYQNMX7XZV",
-                "valid" => true
-            ], [
-                "value" => new Secret("3ALNHKER6VP7XK67"),
-                "valid" => true
-            ], [
-                "value" => new Secret("PZUL4EXYQNMX7XZV"),
-                "valid" => true
-            ], [
-                "value" => "3ALNHKER6V7XK67",
-                "valid" => false
-            ], [
-                "value" => "PZUL4EXYQNMX7XZVP",
-                "valid" => false
-            ] ];
-            
-            foreach ($testValues as $testValue)
-            {
-                extract($testValue);
-                
-                if ($valid)
-                {
-                    $account->setSecret($value);
-                    
-                    if ($value instanceof Secret)
-                    {
-                        $this->assertSame($value->getValue(),
-                            $account->getSecret()->getValue());
-                    }
-                    else
-                    {
-                        $this->assertSame($value,
-                            $account->getSecret()->getValue());
-                    }
-                }
-                else
-                {
-                    try
-                    {
-                        $account->setSecret($value);
-                        
-                        $this->fail("Exception should've been thrown!");
-                    }
-                    catch (\Exception $e)
-                    {
-                        $this->assertEquals($e->getMessage(),
-                            "Invalid value");
-                    }
-                }
-            }
-        }
-        
-        /**
          * Tests <i>getUri</i> method.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
@@ -374,7 +302,11 @@
                 
                 $account->setService($service);
                 $account->setIdentifier($identifier);
-                $account->setSecret($secret);
+                
+                if ($secret !== null)
+                {
+                    $account->getPassword()->setSecret($secret);
+                }
                 
                 if ($algorithm !== null)
                 {
@@ -407,6 +339,8 @@
                     
                         public function __construct()
                         {
+                            parent::__construct();
+                            
                             $this->algorithm = -1;
                         }
                     };

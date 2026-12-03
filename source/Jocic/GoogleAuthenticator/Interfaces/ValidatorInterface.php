@@ -31,6 +31,8 @@
     
     namespace Jocic\GoogleAuthenticator\Interfaces;
     
+    use Jocic\GoogleAuthenticator\Account;
+    
     /**
      * <i>ValidatorInterface</i> is used to enforce implementation
      * of core methods of the class <i>Validator</i>.
@@ -45,5 +47,5 @@
         |* CHECK METHODS *|
         \*****************/
         
-        public function isValid(string $code, mixed $entity) : bool;
+        public function isValid(string $code, Account $account) : bool;
     }

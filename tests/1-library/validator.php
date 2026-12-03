@@ -31,10 +31,10 @@
     
     use PHPUnit\Framework\TestCase;
     
-    use Jocic\Encoders\Base\Base32;
     use Jocic\GoogleAuthenticator\Validator;
     use Jocic\GoogleAuthenticator\Account;
     use Jocic\GoogleAuthenticator\Secret;
+    use Jocic\Encoders\Base\Base32;
     
     /**
      * <i>TestValidator</i> class is used for testing method implementation
@@ -158,5 +158,3 @@
             return "0";
         }
     }
-    
-?>

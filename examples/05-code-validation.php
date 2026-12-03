@@ -27,7 +27,7 @@
     
     echo "Validating code: " . $user_code . "\n";
     
-    if ($validator->isValid($user_code, "RMB4AMUMDHODBYNR"))
+    if ($validator->isValid($user_code, $account))
     {
         echo "Code is VALID - Authentication Successful\n";
     }

@@ -50,7 +50,6 @@
         
         public function getService() : string|null;
         public function getIdentifier() : string|null;
-        public function getSecret() : Secret|null;
         public function getPassword() : Password;
         public function getUri() : string;
         
@@ -60,5 +59,4 @@
         
         public function setService(string $service) : self;
         public function setIdentifier(string $name) : self;
-        public function setSecret(Secret $secret) : self;
     }

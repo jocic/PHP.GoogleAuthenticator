@@ -66,15 +66,7 @@
         protected string|null $identifier = null;
         
         /**
-         * Secret of the account, ex. <i>RMB4AMUMDHODBYNR</i>.
-         * 
-         * @var    Secret|null
-         * @access protected
-         */
-        protected Secret|null $secret = null;
-        
-        /**
-         * Password of the account.
+         * Password of the account, object storing all of the TOTP params.
          * 
          * @var    Password|null
          * @access protected
@@ -105,6 +97,8 @@
             string|null $identifier = null,
             Secret|string|null $secret = null)
         {
+            $this->password = new Password();
+            
             if ($service !== null)
             {
                 $this->setService($service);
@@ -117,10 +111,8 @@
             
             if ($secret !== null)
             {
-                $this->setSecret($secret);
+                $this->password->setSecret($secret);
             }
-            
-            $this->password = new Password();
         }
         
         /***************\
@@ -157,22 +149,6 @@
         public function getIdentifier() : string|null
         {
             return $this->identifier;
-        }
-        
-        /**
-         * Returns the account's secret.
-         * 
-         * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2026 All Rights Reserved
-         * @version   1.0.0
-         * 
-         * @return Secret|null
-         *   Secret of the account, ex. <i>RMB4AMUMDHODBYNR</i>, or the value
-         *   <i>NULL</i> if the account's secret wasn't previously set.
-         */
-        public function getSecret() : Secret|null
-        {
-            return $this->secret;
         }
         
         /**
@@ -235,30 +211,6 @@
         }
         
         /**
-         * Sets the account's secret.
-         * 
-         * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2026 All Rights Reserved
-         * @version   1.0.0
-         * 
-         * @param mixed $secret
-         *   New account's secret, ex. <i>RMB4AMUMDHODBYNR</i>.
-         * @return object
-         *   Reference to the object calling the method - current object.
-         */
-        public function setSecret(Secret|string $secret) : self
-        {
-            if (is_string($secret))
-            {
-                $secret = new Secret($secret);
-            }
-            
-            $this->secret = $secret;
-            
-            return $this;
-        }
-        
-        /**
          * Returns the TOTP URI.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
@@ -280,8 +232,8 @@
             $identifier = rawurlencode(empty($this->identifier) ?
                 "N/A" : $this->identifier);
             
-            $secret = rawurlencode(empty($this->secret) ?
-                "" : $this->secret->getValue());
+            $secret = rawurlencode(empty($this->password->getSecret()) ?
+                "" : $this->password->getSecret()->getValue());
             
             switch ($this->password->getAlgorithm())
             {

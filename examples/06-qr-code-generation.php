@@ -36,7 +36,7 @@
     
     $account->setService("Admin Section");
     $account->setIdentifier("john@doe.com");
-    $account->setSecret("RMB4AMUMDHODBYNR");
+    $account->getPassword()->setSecret("RMB4AMUMDHODBYNR");
     
     if ($qrCode->generate($account))
     {

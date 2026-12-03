@@ -79,6 +79,14 @@
         \******************/
         
         /**
+         * BASE64 encoded secret, ex. <i>RMB4AMUMDHODBYNR</i>.
+         * 
+         * @var    Secret|null
+         * @access protected
+         */
+        protected Secret|null $secret = null;
+        
+        /**
          * Hashing algorithm used in the TOTP-related procedures.
          * 
          * @var    int
@@ -102,9 +110,42 @@
          */
         protected int $period = 30;
         
+        /*******************\
+        |* MAGIC FUNCTIONS *|
+        \*******************/
+        
+        /**
+         * Generic PHP constructor for the class <i>Password</i>.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @return void
+         */
+        public function __construct()
+        {
+            $this->secret = new Secret();
+        }
+        
         /***************\
         |* GET METHODS *|
         \***************/
+        
+        /**
+         * Returns the account's secret.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @return Secret
+         *   Secret that should be used in the TOTP-related procedures.
+         */
+        public function getSecret() : Secret
+        {
+            return $this->secret;
+        }
         
         /**
          * Returns the set hashing algorithm used in the
@@ -157,6 +198,32 @@
         \***************/
         
         /**
+         * Sets the secret that should be used in the TOTP-related procedures.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @param mixed $secret
+         *   Secret, ex. <i>RMB4AMUMDHODBYNR</i>.
+         * @return object
+         *   Reference to the object calling the method - current object.
+         */
+        public function setSecret(Secret|string $secret) : self
+        {
+            if (is_string($secret))
+            {
+                $this->secret = new Secret($secret);
+            }
+            else
+            {
+                $this->secret = $secret;
+            }
+            
+            return $this;
+        }
+        
+        /**
          * Sets the hashing algorithm used in the TOTP-related procedures.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
@@ -173,7 +240,7 @@
             if (!in_array($hash, [ self::HASH_SHA1,
                 self::HASH_SHA256, self::HASH_SHA512]))
             {
-                throw new \Exception("Invalid algorithm selected.");
+                throw new \Exception("Invalid value");
             }
             
             $this->algorithm = $hash;
@@ -197,7 +264,7 @@
         {
             if ($length < 6 || $length > 9)
             {
-                throw new \Exception("Invalid length selected.");
+                throw new \Exception("Invalid value");
             }
             
             $this->length = $length;
@@ -225,7 +292,7 @@
         {
             if ($period < 10 || $period > 300)
             {
-                throw new \Exception("Invalid period selected.");
+                throw new \Exception("Invalid value");
             }
             
             $this->period = $period;
@@ -244,20 +311,22 @@
          * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
-         * @param string $secret
-         *   Secret that should be used for code generation.
          * @param int $offset
          *   Offset of the time slice.
+         * @param int $time
+         *   Specific Unix time for which to calculate TOTP against.
          * @return string
          *   Generated TOTP, ex. <i>555 666</i>.
          */
-        public function generate(string $secret, int $offset = 0) : string
+        public function generate(int $offset = 0, int $time = 0) : string
         {
             $encoder = new Base32();
             
-            $binarySecret = $encoder->decode($secret);
+            $secretValue = $this->secret->getValue();
             
-            $timeFactor = $this->calculateTimeFactor($offset);
+            $binarySecret = $encoder->decode($secretValue);
+            
+            $timeFactor = $this->calculateTimeFactor($offset, $time);
             
             $timeBasedPassword = $this->calculateTimeBasedPassword(
                 $binarySecret, $timeFactor);
@@ -286,9 +355,15 @@
          * @return string
          *   Calculated time factor in a binary format.
          */
-        private function calculateTimeFactor(int $offset = 0) : string
+        private function calculateTimeFactor(
+            int $offset = 0, int $time = 0) : string
         {
-            $timeFactor = floor(time() / $this->period) + $offset;
+            if ($time === 0)
+            {
+                $time = time();
+            }
+            
+            $timeFactor = floor($time / $this->period) + $offset;
             
             return sprintf("%c%c%c%c", 0x00, 0x00, 0x00, 0x00)
                 . sprintf("%c", ($timeFactor & 0xFF000000) >> 0x18)
@@ -315,16 +390,19 @@
          *   Calculated time-based password.
          */
         private function calculateTimeBasedPassword(
-            string $secret, string $timeFactor) : string
+            string $binarySecret, string $timeFactor) : string
         {
             switch ($this->algorithm)
             {
                 case self::HASH_SHA1:
-                    return hash_hmac("sha1", $timeFactor, $secret, true);
+                    return hash_hmac(
+                        "sha1", $timeFactor, $binarySecret, true);
                 case self::HASH_SHA256:
-                    return hash_hmac("sha256", $timeFactor, $secret, true);
+                    return hash_hmac(
+                        "sha256", $timeFactor, $binarySecret, true);
                 case self::HASH_SHA512:
-                    return hash_hmac("sha512", $timeFactor, $secret, true);
+                    return hash_hmac(
+                        "sha512", $timeFactor, $binarySecret, true);
             }
             
             return "";

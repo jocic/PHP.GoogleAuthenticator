@@ -24,7 +24,7 @@
     echo "Account\n";
     echo "  Service:    " . $account_1->getService() . "\n";
     echo "  Identifier: " . $account_1->getIdentifier() . "\n";
-    echo "  Secret:     " . $account_1->getSecret()->getValue() . "\n\n";
+    echo "  Secret:     " . $account_1->getPassword()->getSecret()->getValue() . "\n\n";
     
     /////////////////////////////////////////////////
     
@@ -32,9 +32,9 @@
     
     $account_2->setService("Hosting ABC");
     $account_2->setIdentifier("jane@doe.com");
-    $account_2->setSecret(new Secret());
+    $account_2->getPassword()->setSecret(new Secret());
     
     echo "Account\n";
     echo "  Service:    " . $account_2->getService() . "\n";
     echo "  Identifier: " . $account_2->getIdentifier() . "\n";
-    echo "  Secret:     " . $account_2->getSecret()->getValue() . "\n";
+    echo "  Secret:     " . $account_2->getPassword()->getSecret()->getValue() . "\n";
