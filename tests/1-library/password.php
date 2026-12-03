@@ -355,6 +355,46 @@
                 "offset"    => 0,
                 "time"      => 1796323043,
                 "expected"  => "592629"
+            ], [
+                "secret"    => "M2GFWB5ICQSOIX5C",
+                "algorithm" => Password::HASH_SHA256,
+                "period"    => 30,
+                "length"    => 6,
+                "offset"    => 0,
+                "time"      => 1796323043,
+                "expected"  => "056908"
+            ], [
+                "secret"    => "M2GFWB5ICQSOIX5C",
+                "algorithm" => Password::HASH_SHA512,
+                "period"    => 30,
+                "length"    => 6,
+                "offset"    => 0,
+                "time"      => 1796323043,
+                "expected"  => "271222"
+            ], [
+                "secret"    => "7IK57GFB35RMORWP",
+                "algorithm" => Password::HASH_SHA1,
+                "period"    => 30,
+                "length"    => 8,
+                "offset"    => 0,
+                "time"      => 1796323043,
+                "expected"  => "00584209"
+            ], [
+                "secret"    => "7IK57GFB35RMORWP",
+                "algorithm" => Password::HASH_SHA256,
+                "period"    => 30,
+                "length"    => 8,
+                "offset"    => 0,
+                "time"      => 1796323043,
+                "expected"  => "00442140"
+            ], [
+                "secret"    => "7IK57GFB35RMORWP",
+                "algorithm" => Password::HASH_SHA512,
+                "period"    => 30,
+                "length"    => 8,
+                "offset"    => 0,
+                "time"      => 1796323043,
+                "expected"  => "00203204"
             ] ];
             
             foreach ($testValues as $testValue)

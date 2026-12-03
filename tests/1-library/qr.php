@@ -286,8 +286,8 @@
             $account = new Account();
             
             $account->setService("My Service");
-            $account->setName("john@doe.com");
-            $account->setSecret("RMB4AMUMDHODBYNR");
+            $account->setIdentifier("john@doe.com");
+            $account->getPassword()->setSecret("RMB4AMUMDHODBYNR");
             
             /////////////////////////////
             
