@@ -286,8 +286,6 @@
                 case Encoder::FORMAT_WEBP:
                     $writer = new WebPWriter();
                     break;
-                default:
-                    throw new \Exception("Unsupported format");
             }
             
             $result = $writer->write($qrCode);

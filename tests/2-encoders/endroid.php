@@ -548,9 +548,7 @@
                 "margin"     => 5,
                 "background" => "#ffffff",
                 "foreground" => "#000000",
-                "data"       => "A A A",
-                "encoding"   => "endroid-1.png",
-                "embeddable" => "endroid-1.txt"
+                "data"       => "A A A"
             ], [
                 "name"       => "300x300 GIF",
                 "size"       => 300,
@@ -559,9 +557,7 @@
                 "margin"     => 10,
                 "background" => "#000000",
                 "foreground" => "#ffffff",
-                "data"       => "B B B",
-                "encoding"   => "endroid-2.gif",
-                "embeddable" => "endroid-2.txt"
+                "data"       => "B B B"
             ], [
                 "name"       => "400x400 SVG",
                 "size"       => 400,
@@ -570,9 +566,7 @@
                 "margin"     => 15,
                 "background" => "#ffff00",
                 "foreground" => "#0000ff",
-                "data"       => "C C C",
-                "encoding"   => "endroid-3.svg",
-                "embeddable" => "endroid-3.txt"
+                "data"       => "C C C"
             ], [
                 "name"       => "500x500 EPS",
                 "size"       => 500,
@@ -581,9 +575,7 @@
                 "margin"     => 20,
                 "background" => "#ff00ff",
                 "foreground" => "#00ff00",
-                "data"       => "D D D",
-                "encoding"   => "endroid-4.eps",
-                "embeddable" => "endroid-4.txt"
+                "data"       => "D D D"
             ], [
                 "name"       => "600x600 WEBP",
                 "size"       => 600,
@@ -592,9 +584,7 @@
                 "margin"     => 25,
                 "background" => "#00ffff",
                 "foreground" => "#ff0000",
-                "data"       => "E E E",
-                "encoding"   => "endroid-5.webp",
-                "embeddable" => "endroid-5.txt"
+                "data"       => "E E E"
             ] ];
             
             foreach ($testValues as $testValue)

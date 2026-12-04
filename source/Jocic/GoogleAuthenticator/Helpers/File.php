@@ -62,7 +62,7 @@
          */
         public static function save(string $path, string $contents) : int
         {
-            if (is_writable($path))
+            if (is_writable(dirname($path)))
             {
                 $fileHandler = fopen($path, "w");
                 
@@ -96,7 +96,7 @@
          */
         public static function load(string $path) : string|bool
         {
-            if (is_readable($path))
+            if (is_writable(dirname($path)))
             {
                 $fileHandler = fopen($path, "r");
                 
