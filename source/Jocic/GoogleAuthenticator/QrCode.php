@@ -192,7 +192,7 @@
             
             if (!is_dir($directory))
             {
-                throw new \Exception("Invalid directory provided.");
+                throw new \Exception("Invalid directory");
             }
             
             $this->directory = $directory;
@@ -222,7 +222,7 @@
             
             if (strlen($filename) == 0)
             {
-                throw new \Exception("Invalid filename provided.");
+                throw new \Exception("Invalid filename");
             }
             
             $this->filename = $filename;
@@ -256,10 +256,7 @@
         \****************/
         
         /**
-         * Generates the appropriate QR Code based on the provided account
-         * details. Relative directory path and filename of the QR Code are
-         * resolved during the procedure, and it ends if one was previously
-         * generated.
+         * Generates the appropriate QR Code with an encoded TOTP URI.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
          * @copyright 2026 All Rights Reserved
@@ -267,9 +264,6 @@
          * 
          * @param Account $account
          *   Account for which the QR Code should be generated.
-         * @param bool $force
-         *   If this flag is set, QR Code will be generated regardless
-         *   whether that was previously done.
          * @return bool
          *   Value <i>TRUE</i> if the QR Code was generated, and vice versa.
          */
@@ -279,7 +273,7 @@
             
             if ($this->encoder == null)
             {
-                throw new \Exception("Encoder wasn't set.");
+                throw new \Exception("Encoder missing");
             }
             
             $format_code = $this->encoder->getFormat();
@@ -288,7 +282,7 @@
             
             if ($this->directory == null)
             {
-                $this->directory = sys_get_temp_dir();
+                $this->directory = getcwd();
             }
             
             if ($this->filename == null)
@@ -329,6 +323,23 @@
          */
         private function resolvePath() : self
         {
+            if ($this->directory === null)
+            {
+                $this->path = join(DIRECTORY_SEPARATOR, [
+                    getcwd(),
+                    $this->filename
+                ]);
+                
+                return $this;
+            }
+            
+            if ($this->filename === null)
+            {
+                $this->path = $this->directory;
+                
+                return $this;
+            }
+            
             $separator = DIRECTORY_SEPARATOR;
             
             if ($this->directory == DIRECTORY_SEPARATOR)
