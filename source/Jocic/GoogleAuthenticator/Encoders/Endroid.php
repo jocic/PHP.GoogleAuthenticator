@@ -136,7 +136,7 @@
                     $this->_ecc = ErrorCorrectionLevel::High;
                     break;
                 default:
-                    throw new \Exception("Invalid ECC value provided.");
+                    throw new \Exception("Invalid ECC");
             }
             
             return parent::setErrorCorrection($ecc);
@@ -163,7 +163,7 @@
                 Encoder::FORMAT_SVG, Encoder::FORMAT_EPS,
                 Encoder::FORMAT_WEBP ]))
             {
-                throw new \Exception("Invalid format value provided.");
+                throw new \Exception("Invalid format");
             }
             
             return parent::setFormat($format);
@@ -189,7 +189,7 @@
             
             if (!Util::isColorValid($color))
             {
-                throw new \Exception("Invalid color provided.");
+                throw new \Exception("Invalid color");
             }
             
             $red   = hexdec($color[1] . $color[2]);
@@ -221,7 +221,7 @@
             
             if (!Util::isColorValid($color))
             {
-                throw new \Exception("Invalid color provided.");
+                throw new \Exception("Invalid color");
             }
             
             $red   = hexdec($color[1] . $color[2]);
@@ -287,7 +287,7 @@
                     $writer = new WebPWriter();
                     break;
                 default:
-                    throw new \Exception("Unsupported format selected.");
+                    throw new \Exception("Unsupported format");
             }
             
             $result = $writer->write($qrCode);

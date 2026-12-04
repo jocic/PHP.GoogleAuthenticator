@@ -145,7 +145,7 @@
                     $this->_ecc = "H";
                     break;
                 default:
-                    throw new \Exception("Invalid ECC value provided.");
+                    throw new \Exception("Invalid ECC");
             }
             
             return parent::setErrorCorrection($ecc);
@@ -185,7 +185,7 @@
                     $this->_format = "eps";
                     break;
                 default:
-                    throw new \Exception("Invalid format value provided.");
+                    throw new \Exception("Invalid format");
             }
             
             return parent::setFormat($format);
@@ -211,7 +211,7 @@
             
             if (!Util::isColorValid($color))
             {
-                throw new \Exception("Invalid color provided.");
+                throw new \Exception("Invalid color");
             }
             
             $this->_bgColor = hexdec($color[1] . $color[2]) . "-" .
@@ -241,7 +241,7 @@
             
             if (!Util::isColorValid($color))
             {
-                throw new \Exception("Invalid color provided.");
+                throw new \Exception("Invalid color");
             }
             
             $this->_fgColor = hexdec($color[1] . $color[2]) . "-" .

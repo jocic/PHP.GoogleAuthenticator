@@ -133,6 +133,9 @@
                 "result" => false
             ], [
                 "value"  => 10,
+                "result" => false
+            ], [
+                "value"  => 100,
                 "result" => true
             ], [
                 "value"  => 320,
@@ -174,7 +177,7 @@
                     }
                     catch (\Exception $e)
                     {
-                        $this->assertEquals("Invalid size provided.",
+                        $this->assertEquals("Invalid size",
                             $e->getMessage());
                     }
                 }
@@ -237,7 +240,7 @@
                     }
                     catch (\Exception $e)
                     {
-                        $this->assertEquals("Invalid ECC value provided.",
+                        $this->assertEquals("Invalid ECC",
                             $e->getMessage());
                     }
                 }
@@ -312,7 +315,7 @@
                     }
                     catch (\Exception $e)
                     {
-                        $this->assertEquals("Invalid format value provided.",
+                        $this->assertEquals("Invalid format",
                             $e->getMessage());
                     }
                 }
@@ -393,7 +396,7 @@
                     }
                     catch (\Exception $e)
                     {
-                        $this->assertEquals("Invalid margin provided.",
+                        $this->assertEquals("Invalid margin",
                             $e->getMessage());
                     }
                 }
@@ -520,7 +523,7 @@
                     }
                     catch (\Exception $e)
                     {
-                        $this->assertEquals("Invalid color provided.",
+                        $this->assertEquals("Invalid color",
                             $e->getMessage());
                     }
                     
@@ -532,7 +535,7 @@
                     }
                     catch (\Exception $e)
                     {
-                        $this->assertEquals("Invalid color provided.",
+                        $this->assertEquals("Invalid color",
                             $e->getMessage());
                     }
                 }
