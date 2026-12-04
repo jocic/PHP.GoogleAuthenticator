@@ -29,7 +29,7 @@
     |* OTHER DEALINGS IN THE SOFTWARE.                                 *|
     \*******************************************************************/
     
-    // Step 1 - Define Autoload Function
+    // Define Autoload Function
     
     if (!function_exists("load_google_authenticator_class"))
     {
@@ -72,6 +72,6 @@
         }
     }
     
-    // Step 2 - Register Autoload Function
+    // Register Autoload Function
     
     spl_autoload_register("load_google_authenticator_class");

@@ -152,6 +152,24 @@
         }
         
         /**
+         * Returns the account's secret.
+         * 
+         * <strong>Note:</strong> This is a semantic shortcut for
+         * <i>$this->getPassword()->getSecret()</i>.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @return object|null
+         *   Secret of the account, ex. <i>RMB4AMUMDHODBYNR</i>.
+         */
+        public function getSecret() : Secret
+        {
+            return $this->password->getSecret();
+        }
+        
+        /**
          * Returns the account's password.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
@@ -206,6 +224,28 @@
         public function setIdentifier(string $identifier) : self
         {
             $this->identifier = $this->normalizeIdentifier($identifier);
+            
+            return $this;
+        }
+        
+        /**
+         * Sets the account's secret.
+         * 
+         * <strong>Note:</strong> This is a semantic shortcut for
+         * <i>$this->getPassword()->setSecret($secret)</i>.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @param mixed $accountSecret
+         *   New account's secret, ex. <i>RMB4AMUMDHODBYNR</i>.
+         * @return object
+         *   Reference to the object calling the method - current object.
+         */
+        public function setSecret(Secret|string $secret) : self
+        {
+            $this->password->setSecret($secret);
             
             return $this;
         }

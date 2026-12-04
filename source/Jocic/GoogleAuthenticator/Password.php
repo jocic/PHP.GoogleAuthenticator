@@ -394,9 +394,6 @@
         {
             switch ($this->algorithm)
             {
-                case self::HASH_SHA1:
-                    return hash_hmac(
-                        "sha1", $timeFactor, $binarySecret, true);
                 case self::HASH_SHA256:
                     return hash_hmac(
                         "sha256", $timeFactor, $binarySecret, true);
@@ -405,7 +402,8 @@
                         "sha512", $timeFactor, $binarySecret, true);
             }
             
-            return "";
+            return hash_hmac(
+                "sha1", $timeFactor, $binarySecret, true);
         }
         
         /**

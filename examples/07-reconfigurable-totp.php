@@ -39,7 +39,7 @@
     
     $account->setService("Admin Section");
     $account->setIdentifier("john@doe.com");
-    $account->getPassword()->setSecret("RMB4AMUMDHODBYNR");
+    $account->setSecret("RMB4AMUMDHODBYNR");
     
     $account->getPassword()->setAlgorithm(Password::HASH_SHA512);
     $account->getPassword()->setPeriod(15);
