@@ -61,7 +61,7 @@ There's two ways you can add **Google Authenticator** library to your project:
 *   Via Composer, by executing the command below
 
 ```bash
-composer require jocic/google-authenticator 1.1.0
+composer require jocic/google-authenticator 1.1.1
 ```
 
 ## Tests
