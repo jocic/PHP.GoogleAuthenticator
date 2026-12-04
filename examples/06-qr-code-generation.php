@@ -44,7 +44,10 @@
         echo "  " . $qrCode->getPath() . "\n\n";
         
         echo "Embeddable Data\n";
-        echo "  " . $qrCode->getEncoder()->getEmbeddable() . "\n";
+        echo "  " . $qrCode->getEncoder()->getEmbeddable() . "\n\n";
+        
+        echo "Current TOTP\n";
+        echo "  " . $account->getPassword()->generate() . "\n";
     }
     else
     {

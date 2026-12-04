@@ -42,7 +42,7 @@
     $account->setSecret("RMB4AMUMDHODBYNR");
     
     $account->getPassword()->setAlgorithm(Password::HASH_SHA512);
-    $account->getPassword()->setPeriod(15);
+    $account->getPassword()->setPeriod(30);
     $account->getPassword()->setLength(8);
     
     if ($qrCode->generate($account))
@@ -54,7 +54,10 @@
         echo "  " . $qrCode->getEncoder()->getEmbeddable() . "\n\n";
         
         echo "OTP URI\n";
-        echo "  " . $account->getUri() . "\n";
+        echo "  " . $account->getUri() . "\n\n";
+        
+        echo "Current TOTP\n";
+        echo "  " . $account->getPassword()->generate() . "\n";
     }
     else
     {

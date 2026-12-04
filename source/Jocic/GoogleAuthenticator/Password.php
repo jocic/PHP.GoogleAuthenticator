@@ -262,7 +262,7 @@
          */
         public function setLength(int $length) : self
         {
-            if ($length < 6 || $length > 9)
+            if ($length < 0 || $length > 8)
             {
                 throw new \Exception("Invalid value");
             }
@@ -305,7 +305,8 @@
         \****************/
         
         /**
-         * Returns the valid TOTP for a selected time period.
+         * Returns the valid TOTP for a selected time period per
+         * <i>RFC 6238</i> specifications.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
          * @copyright 2026 All Rights Reserved
@@ -320,125 +321,67 @@
          */
         public function generate(int $offset = 0, int $time = 0) : string
         {
-            $encoder = new Base32();
-            
-            $secretValue = $this->secret->getValue();
-            
-            $binarySecret = $encoder->decode($secretValue);
-            
-            $timeFactor = $this->calculateTimeFactor($offset, $time);
-            
-            $timeBasedPassword = $this->calculateTimeBasedPassword(
-                $binarySecret, $timeFactor);
-            
-            return $this->calculateTimeCode($timeBasedPassword);
-        }
-        
-        /*****************\
-        |* OTHER METHODS *|
-        \*****************/
-        
-        /**
-         * Calculates time factor per <i>RFC 6238</i> specifications.
-         * 
-         * <strong>Note:</strong> Review page 3, section 4 of the mentioned
-         *  document for additional details.
-         * 
-         * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2026 All Rights Reserved
-         * @version   1.0.0
-         * 
-         * @param int $offset
-         *   Unix time to start counting time steps - default value is 0.
-         * @param int $timeStep
-         *   Time step in seconds - default value is 30 seconds.
-         * @return string
-         *   Calculated time factor in a binary format.
-         */
-        private function calculateTimeFactor(
-            int $offset = 0, int $time = 0) : string
-        {
             if ($time === 0)
             {
                 $time = time();
             }
             
-            $timeFactor = floor($time / $this->period) + $offset;
+            $timeValue = floor($time / $this->period) + $offset;
             
-            return sprintf("%c%c%c%c", 0x00, 0x00, 0x00, 0x00)
-                . sprintf("%c", ($timeFactor & 0xFF000000) >> 0x18)
-                . sprintf("%c", ($timeFactor & 0x00FF0000) >> 0x10)
-                . sprintf("%c", ($timeFactor & 0x0000FF00) >> 0x08)
-                . sprintf("%c", ($timeFactor & 0x000000FF) >> 0x00);
-        }
-        
-        /**
-         * Calculates time-based password per <i>RFC 6238</i> specifications.
-         * 
-         * <strong>Note:</strong> Review page 3, section 4 of the mentioned
-         * document for additional details.
-         * 
-         * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2026 All Rights Reserved
-         * @version   1.0.0
-         * 
-         * @param string $secret
-         *  Secret that should be used in the calculation.
-         * @param string $timeFactor
-         *   Time factor that should be used in the calculation.
-         * @return string
-         *   Calculated time-based password.
-         */
-        private function calculateTimeBasedPassword(
-            string $binarySecret, string $timeFactor) : string
-        {
+            $timeSteps = sprintf("%c%c%c%c", 0x00, 0x00, 0x00, 0x00)
+                . sprintf("%c", ($timeValue & 0xFF000000) >> 0x18)
+                . sprintf("%c", ($timeValue & 0x00FF0000) >> 0x10)
+                . sprintf("%c", ($timeValue & 0x0000FF00) >> 0x08)
+                . sprintf("%c", ($timeValue & 0x000000FF) >> 0x00);
+            
+            ////////////////////////////////////////
+            
+            $secret = (new Base32())->decode(
+                $this->secret->getValue());
+            
             switch ($this->algorithm)
             {
+                case self::HASH_SHA1:
+                    $hash = hash_hmac("sha1", $timeSteps, $secret, true);
+                    break;
                 case self::HASH_SHA256:
-                    return hash_hmac(
-                        "sha256", $timeFactor, $binarySecret, true);
+                    $hash = hash_hmac("sha256", $timeSteps, $secret, true);
+                    break;
                 case self::HASH_SHA512:
-                    return hash_hmac(
-                        "sha512", $timeFactor, $binarySecret, true);
+                    $hash = hash_hmac("sha512", $timeSteps, $secret, true);
+                    break;
             }
             
-            return hash_hmac(
-                "sha1", $timeFactor, $binarySecret, true);
-        }
-        
-        /**
-         * Calculates a 6-digit time code per <i>RFC 6238</i> specifications.
-         * 
-         * <strong>Note:</strong> Review page 12, section 4 of the mentioned
-         * document for additional details.
-         * 
-         * @author    Djordje Jocic <office@djordjejocic.com>
-         * @copyright 2026 All Rights Reserved
-         * @version   1.0.0
-         * 
-         * @param string $timeBasedPassword
-         *   Time-based password that should be used in the calculation.
-         * @return string
-         *   Calculated TOTP.
-         */
-        private function calculateTimeCode(string $timeBasedPassword) : string
-        {
-            $timeDigest = str_split($timeBasedPassword);
+            ////////////////////////////////////////
             
-            $offset = ord($timeDigest[19]) & 0x0F;
+            $digitsPower = [ 1, 10, 100, 1000, 10000,
+                100000, 1000000, 10000000, 100000000 ];
             
-            $binary = (ord($timeDigest[$offset]) << 0x18)
-                | (ord($timeDigest[$offset + 1]) << 0x10)
-                | (ord($timeDigest[$offset + 2]) << 0x08)
-                | (ord($timeDigest[$offset + 3]) << 0x00);
+            $hashDigest = str_split($hash);
             
-            $timeCode = strval(($binary & 0x7FFFFFFF) % 0x000F4240);
-            
-            while (strlen($timeCode) < $this->length)
+            switch ($this->algorithm)
             {
-                $timeCode = "0" . $timeCode;
+                case self::HASH_SHA1:
+                    $hashOffset = ord($hashDigest[19]) & 0x0F;
+                    break;
+                case self::HASH_SHA256:
+                    $hashOffset = ord($hashDigest[31]) & 0x0F;
+                    break;
+                case self::HASH_SHA512:
+                    $hashOffset = ord($hashDigest[63]) & 0x0F;
+                    break;
             }
             
-            return $timeCode;
+            $hashBinary = (ord($hashDigest[$hashOffset]) << 0x18)
+                | (ord($hashDigest[$hashOffset + 1]) << 0x10)
+                | (ord($hashDigest[$hashOffset + 2]) << 0x08)
+                | (ord($hashDigest[$hashOffset + 3]) << 0x00);
+            
+            $totp = strval(($hashBinary & 0x7FFFFFFF) %
+                $digitsPower[$this->length]);
+            
+            $totp = str_pad($totp, $this->length, "0", STR_PAD_LEFT);
+            
+            return $totp;
         }
     }

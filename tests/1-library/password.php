@@ -220,8 +220,26 @@
         public function testLengthMethods() : void
         {
             $testValues = [ [
-                "value"  => 5,
+                "value"  => -1,
                 "result" => false
+            ], [
+                "value"  => 0,
+                "result" => true
+            ], [
+                "value"  => 1,
+                "result" => true
+            ], [
+                "value"  => 2,
+                "result" => true
+            ], [
+                "value"  => 3,
+                "result" => true
+            ], [
+                "value"  => 4,
+                "result" => true
+            ], [
+                "value"  => 5,
+                "result" => true
             ], [
                 "value"  => 6,
                 "result" => true
@@ -233,9 +251,6 @@
                 "result" => true
             ], [
                 "value"  => 9,
-                "result" => true
-            ], [
-                "value"  => 10,
                 "result" => false
             ] ];
             
@@ -362,7 +377,7 @@
                 "length"    => 6,
                 "offset"    => 0,
                 "time"      => 1796323043,
-                "expected"  => "056908"
+                "expected"  => "901351"
             ], [
                 "secret"    => "M2GFWB5ICQSOIX5C",
                 "algorithm" => Password::HASH_SHA512,
@@ -370,7 +385,7 @@
                 "length"    => 6,
                 "offset"    => 0,
                 "time"      => 1796323043,
-                "expected"  => "271222"
+                "expected"  => "181300"
             ], [
                 "secret"    => "7IK57GFB35RMORWP",
                 "algorithm" => Password::HASH_SHA1,
@@ -378,7 +393,7 @@
                 "length"    => 8,
                 "offset"    => 0,
                 "time"      => 1796323043,
-                "expected"  => "00584209"
+                "expected"  => "75584209"
             ], [
                 "secret"    => "7IK57GFB35RMORWP",
                 "algorithm" => Password::HASH_SHA256,
@@ -386,7 +401,7 @@
                 "length"    => 8,
                 "offset"    => 0,
                 "time"      => 1796323043,
-                "expected"  => "00442140"
+                "expected"  => "71108909"
             ], [
                 "secret"    => "7IK57GFB35RMORWP",
                 "algorithm" => Password::HASH_SHA512,
@@ -394,7 +409,7 @@
                 "length"    => 8,
                 "offset"    => 0,
                 "time"      => 1796323043,
-                "expected"  => "00203204"
+                "expected"  => "01397627"
             ] ];
             
             foreach ($testValues as $testValue)
