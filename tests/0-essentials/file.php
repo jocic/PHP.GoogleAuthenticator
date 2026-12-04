@@ -92,8 +92,6 @@
             
             // Step 2 - Test Iregular Usage
             
-            $tmpDir = sys_get_temp_dir();
-            
             $invalidValues = [ [
                 "path" => "/a"
             ], [
@@ -107,7 +105,9 @@
             ], [
                 "path" => "/a/b/c/test.txt"
             ], [
-                "path" => "$tmpDir"
+                "path" => "/root/test.txt"
+            ], [
+                "path" => "/tmp"
             ] ];
             
             foreach ($invalidValues as $invalidValue)
@@ -156,8 +156,6 @@
             
             // Step 2 - Test Iregular Usage
             
-            $tmpDir = sys_get_temp_dir();
-            
             $invalidValues = [ [
                 "path" => "/a"
             ], [
@@ -171,7 +169,9 @@
             ], [
                 "path" => "/a/b/c/test.txt"
             ], [
-                "path" => "$tmpDir"
+                "path" => "/etc/shadow"
+            ], [
+                "path" => "/tmp"
             ] ];
             
             foreach ($invalidValues as $invalidValue)

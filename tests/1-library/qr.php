@@ -481,7 +481,7 @@
         /**
          * Tests <i>generate</i> method - 004 test case.
          * 
-         * Implementation without an encoder specified.
+         * Implementation targeting non-writtable directory.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
          * @copyright 2026 All Rights Reserved
@@ -490,6 +490,50 @@
          * @return void
          */
         public function testGenerate_004() : void
+        {
+            $account = new Account();
+            
+            $account->setService("My Service");
+            $account->setIdentifier("john@doe.com");
+            $account->setSecret("RMB4AMUMDHODBYNR");
+            
+            /////////////////////////////
+            
+            $encoder = new Endroid();
+            
+            $encoder->setSize(200);
+            $encoder->setMargin(5);
+            $encoder->setBackgroundColor("#ffffff");
+            $encoder->setForegroundColor("#000000");
+            $encoder->setErrorCorrection(Encoder::ECC_LOW);
+            $encoder->setFormat(Encoder::FORMAT_PNG);
+            
+            /////////////////////////////
+            
+            $qrCode = new QrCode(); 
+            
+            $qrCode->setDirectory("/root");
+            $qrCode->setFilename("005.png");
+            $qrCode->setEncoder($encoder);
+            
+            /////////////////////////////
+            
+            $this->assertFalse(
+                $qrCode->generate($account));
+        }
+        
+        /**
+         * Tests <i>generate</i> method - 004 test case.
+         * 
+         * Implementation without an encoder specified.
+         * 
+         * @author    Djordje Jocic <office@djordjejocic.com>
+         * @copyright 2026 All Rights Reserved
+         * @version   1.0.0
+         * 
+         * @return void
+         */
+        public function testGenerate_005() : void
         {
             $qrCode = new QrCode(); 
             

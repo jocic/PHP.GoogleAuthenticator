@@ -62,18 +62,21 @@
          */
         public static function save(string $path, string $contents) : int
         {
-            $fileHandler = fopen($path, "w");
-            
-            if ($fileHandler !== false)
+            if (is_writable($path))
             {
-                $bytesWritten = fwrite($fileHandler, $contents);
+                $fileHandler = fopen($path, "w");
                 
-                if ($fileHandler !== null)
+                if ($fileHandler !== false)
                 {
-                    fclose($fileHandler);
+                    $bytesWritten = fwrite($fileHandler, $contents);
+                    
+                    if ($fileHandler !== null)
+                    {
+                        fclose($fileHandler);
+                    }
+                    
+                    return $bytesWritten;
                 }
-                
-                return $bytesWritten;
             }
             
             return 0;
@@ -93,18 +96,21 @@
          */
         public static function load(string $path) : string|bool
         {
-            $fileHandler = fopen($path, "r");
-            
-            if ($fileHandler !== false)
+            if (is_readable($path))
             {
-                $contents = fread($fileHandler, filesize($path));
+                $fileHandler = fopen($path, "r");
                 
-                if ($contents !== false)
+                if ($fileHandler !== false)
                 {
-                    fclose($fileHandler);
+                    $contents = fread($fileHandler, filesize($path));
+                    
+                    if ($contents !== false)
+                    {
+                        fclose($fileHandler);
+                    }
+                    
+                    return $contents;
                 }
-                
-                return $contents;
             }
             
             return false;
