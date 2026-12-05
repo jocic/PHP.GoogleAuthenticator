@@ -35,8 +35,6 @@ Following examples should be more then enough to get you started.
 4.  [Code Validation](https://github.com/jocic/PHP.GoogleAuthenticator/wiki/Code-Validation)
 5.  [Tests](https://github.com/jocic/PHP.GoogleAuthenticator/wiki/Tests)
 
-Additional examples can be found in the `examples` directory.
-
 ## Requirements
 
 You need to have PHP >=8.5 available on your system to use **Google Authenticator** in your application.
