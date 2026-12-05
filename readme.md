@@ -35,7 +35,7 @@ Following examples should be more then enough to get you started.
 4.  [Code Validation](https://github.com/jocic/PHP.GoogleAuthenticator/wiki/Code-Validation)
 5.  [Tests](https://github.com/jocic/PHP.GoogleAuthenticator/wiki/Tests)
 
-Additional examples can be found on the official project's [wiki](https://github.com/jocic/PHP.GoogleAuthenticator/wiki).
+Additional examples can be found in the `examples` directory.
 
 ## Requirements
 
@@ -61,7 +61,7 @@ There's two ways you can add **Google Authenticator** library to your project:
 *   Via Composer, by executing the command below
 
 ```bash
-composer require jocic/google-authenticator 1.1.1
+composer require jocic/google-authenticator
 ```
 
 ## Tests
