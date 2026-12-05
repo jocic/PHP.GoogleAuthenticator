@@ -271,7 +271,7 @@
         {
             // Step 1 - Resolve QR Code Path
             
-            if ($this->encoder == null)
+            if ($this->encoder === null)
             {
                 throw new \Exception("Encoder missing");
             }
@@ -280,12 +280,12 @@
             
             $format_ext = Util::getFormatExtension($format_code);
             
-            if ($this->directory == null)
+            if ($this->directory === null)
             {
                 $this->directory = getcwd();
             }
             
-            if ($this->filename == null)
+            if ($this->filename === null)
             {
                 $this->filename = hash('sha256',
                     $account->getSecret()->getValue()) . "." . $format_ext;
@@ -300,7 +300,7 @@
             if ($this->encoder->process())
             {
                 return File::save($this->path,
-                    $this->encoder->getEncoding());
+                    $this->encoder->getEncoding()) > 0;
             }
             
             return false;

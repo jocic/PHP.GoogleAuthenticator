@@ -32,9 +32,6 @@
     namespace Jocic\GoogleAuthenticator;
     
     use Jocic\GoogleAuthenticator\Account;
-    use Jocic\GoogleAuthenticator\Password;
-    use Jocic\GoogleAuthenticator\Helpers\Util;
-    use Jocic\Encoders\Base\Base32;
     
     /**
      * <i>Validator</i> class is used for generating and validating

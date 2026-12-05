@@ -86,8 +86,8 @@
          * 
          * @param string|null $service
          *   Account's service name that should be set.
-         * @param string|null $name
-         *   Account's name that should be set.
+         * @param string|null $identifier
+         *   Account's identifier that should be set.
          * @param object|null $secret
          *   Account's secret that should be set.
          * @return void
@@ -189,7 +189,7 @@
         \***************/
         
         /**
-         * Sets the 2FA service name of the acocunt.
+         * Sets the 2FA service name of the account.
          * 
          * <strong>Note:</strong> Service name parameter is required.
          * 
@@ -238,7 +238,7 @@
          * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
-         * @param mixed $accountSecret
+         * @param mixed $secret
          *   New account's secret, ex. <i>RMB4AMUMDHODBYNR</i>.
          * @return object
          *   Reference to the object calling the method - current object.
@@ -257,8 +257,6 @@
          * @copyright 2026 All Rights Reserved
          * @version   1.0.0
          * 
-         * @param Account $account
-         *   Account that should be used in the derivation.
          * @return string
          *   OTP URI formatted as: <i>otpauth://totp/%s:%s?secret=%s</i>
          */

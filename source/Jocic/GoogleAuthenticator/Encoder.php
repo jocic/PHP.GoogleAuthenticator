@@ -188,7 +188,7 @@
         /**
          * Data that should be encoded within the generated QR Code.
          * 
-         * @var    int
+         * @var    string|null
          * @access protected
          */
         protected string|null $data = null;
@@ -196,7 +196,7 @@
         /**
          * QR Code with the encoded data in the specified image format.
          * 
-         * @var    string
+         * @var    string|null
          * @access protected
          */
         protected string|null $encoding = null;

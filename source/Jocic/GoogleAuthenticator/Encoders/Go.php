@@ -52,7 +52,7 @@
         /**
          * API endpoint used for generating QR Codes.
          * 
-         * @var    int
+         * @var    string
          * @access public
          */
         const API_ENDPOINT = "https://api.qrserver.com/v1/create-qr-code";

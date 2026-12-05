@@ -64,19 +64,11 @@
         {
             if (is_writable(dirname($path)))
             {
-                $fileHandler = fopen($path, "w");
-                
-                if ($fileHandler !== false)
-                {
-                    $bytesWritten = fwrite($fileHandler, $contents);
-                    
-                    if ($fileHandler !== null)
-                    {
-                        fclose($fileHandler);
-                    }
-                    
-                    return $bytesWritten;
+                if (file_exists($path) && !is_writable($path)) {
+                    return 0;
                 }
+                
+                return file_put_contents($path, $contents, LOCK_EX);
             }
             
             return 0;
@@ -96,21 +88,9 @@
          */
         public static function load(string $path) : string|bool
         {
-            if (is_writable(dirname($path)))
+            if (is_file($path) && is_readable($path))
             {
-                $fileHandler = fopen($path, "r");
-                
-                if ($fileHandler !== false)
-                {
-                    $contents = fread($fileHandler, filesize($path));
-                    
-                    if ($contents !== false)
-                    {
-                        fclose($fileHandler);
-                    }
-                    
-                    return $contents;
-                }
+                return file_get_contents($path);
             }
             
             return false;

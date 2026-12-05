@@ -59,6 +59,6 @@
         \***************/
         
         public function setService(string $service) : self;
-        public function setIdentifier(string $name) : self;
+        public function setIdentifier(string $identifier) : self;
         public function setSecret(Secret|string $secret) : self;
     }

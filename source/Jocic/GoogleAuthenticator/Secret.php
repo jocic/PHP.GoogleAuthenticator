@@ -215,7 +215,7 @@
         /**
          * Generates a random secret that may be used for implementing MFA.
          * 
-         * <strong>Note:</string> Secrets are random 80-bit values
+         * <strong>Note:</strong> Secrets are random 80-bit values
          * encoded using the <i>BASE32</i> encoding.
          * 
          * @author    Djordje Jocic <office@djordjejocic.com>
