@@ -35,7 +35,7 @@
 
 source_dir="$(cd -- "$(dirname -- "$0")" && pwd -P)"
 
-composer_version="2.11.2"
+composer_version="$(ls -hr "$source_dir/../other/composer" | tr -s " " | head -n 1)"
 composer_location="$source_dir/../other/composer/$composer_version/composer.phar"
 
 ###################
