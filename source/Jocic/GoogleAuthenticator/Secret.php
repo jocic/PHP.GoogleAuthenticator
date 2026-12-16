@@ -274,7 +274,7 @@
             
             // Step 2 - Check Characters
             
-            $baseTable = $this->encoder->getBaseTable();
+            $baseTable = $this->encoder->getTable();
             
             foreach ($characters as $character)
             {
@@ -320,7 +320,7 @@
          */
         private function __generateValue_BASE() : string
         {
-            $baseTable = $this->encoder->getBaseTable();
+            $baseTable = $this->encoder->getTable();
             
             $value    = "";
             $maxIndex = count($baseTable) - 1;

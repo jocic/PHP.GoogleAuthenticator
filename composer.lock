@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "f4abc0906697d5dcec890f234b51e28c",
+    "content-hash": "a0387de7cddf4ef40c5fa9f4b608cc7b",
     "packages": [
         {
             "name": "bacon/bacon-qr-code",
@@ -188,25 +188,27 @@
         },
         {
             "name": "jocic/encoders",
-            "version": "1.0.0",
+            "version": "1.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/jocic/PHP.Encoders.git",
-                "reference": "8115eef3c19067f469a0aacf4d6ad895e61bc2bb"
+                "reference": "c11f47795430160f0eba19443b5b4b5c1baacc9a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jocic/PHP.Encoders/zipball/8115eef3c19067f469a0aacf4d6ad895e61bc2bb",
-                "reference": "8115eef3c19067f469a0aacf4d6ad895e61bc2bb",
+                "url": "https://api.github.com/repos/jocic/PHP.Encoders/zipball/c11f47795430160f0eba19443b5b4b5c1baacc9a",
+                "reference": "c11f47795430160f0eba19443b5b4b5c1baacc9a",
                 "shasum": ""
             },
             "require": {
-                "php": ">=7.0"
+                "php": ">=8.5"
             },
             "require-dev": {
-                "php": ">=7.2",
-                "php-coveralls/php-coveralls": "^2.1",
-                "phpunit/phpunit": "^7.5"
+                "ext-mbstring": "*",
+                "ext-xml": "*",
+                "php": ">=8.5",
+                "php-coveralls/php-coveralls": "^2.9",
+                "phpunit/phpunit": "^13.5"
             },
             "type": "library",
             "autoload": {
@@ -224,16 +226,20 @@
                     "email": "office@djordjejocic.com"
                 }
             ],
-            "description": "Encoders is a creatively named PHP library containing various binary-to-text encoding implementations.",
+            "description": "PHP library containing common data encoding implementations.",
             "keywords": [
-                "encoders"
+                "base16",
+                "base32",
+                "base64",
+                "encoders",
+                "security"
             ],
             "support": {
                 "issues": "https://github.com/jocic/PHP.Encoders/issues",
-                "source": "https://github.com/jocic/PHP.Encoders/tree/master"
+                "source": "https://github.com/jocic/PHP.Encoders/tree/1.1.0"
             },
-            "time": "2019-01-17T23:47:18+00:00",
-            "published-time": "2019-01-17T23:51:51+00:00"
+            "time": "2026-12-14T15:53:15+00:00",
+            "published-time": "2026-12-14T15:54:16+00:00"
         }
     ],
     "packages-dev": [

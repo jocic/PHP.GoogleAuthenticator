@@ -21,7 +21,7 @@
         "php" : ">=8.5",
         "ext-curl" : "*",
         "ext-gd" : "*",
-        "jocic/encoders" : "1.0.0",
+        "jocic/encoders" : "^1.1",
         "endroid/qr-code": "^6.2"
     },
     "require-dev" : {
