@@ -28,7 +28,7 @@
         "php" : ">=8.5",
         "ext-mbstring" : "*",
         "ext-xml" : "*",
-        "phpunit/phpunit" : "^11.5",
+        "phpunit/phpunit" : "^13.5",
         "php-coveralls/php-coveralls" : "^2.9"
     },
     "autoload": {
